@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusLock</string>
+    <string name="accessibility_service_description">FocusLock necesita este permiso para detectar cuándo abres una app distractora bloqueada y mostrar la pantalla de bloqueo. No lee el contenido de tus pantallas.</string>
+</resources>

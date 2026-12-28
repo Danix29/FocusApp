@@ -1,5 +1,14 @@
 # FocusLock
 
+<p>
+
+![Android](https://img.shields.io/badge/Android-Kotlin-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Privacy](https://img.shields.io/badge/100%25_Local-Sin_Internet-161616?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+</p>
+
 App Android nativa (Kotlin) que bloquea las apps que te distraen. Para volver a usarlas tienes que ganarle a la casa en un juego — Blackjack, Cara o Cruz o Alto/Bajo. Si ganas, te llevas un rato de uso libre. Si pierdes, la próxima espera obligatoria se multiplica. Teléfono, SMS y WhatsApp nunca se bloquean, ni siquiera en plena penalización.
 
 ## Índice
@@ -152,4 +161,4 @@ Todos los datos (configuración, estado e historial de partidas) se guardan solo
 
 ## Licencia
 
-Este repositorio no tiene licencia definida todavía. Si quieres permitir reutilización o contribuciones externas, añade un archivo `LICENSE` con la que prefieras (MIT, Apache 2.0, etc.).
+Distribuido bajo la licencia [MIT](LICENSE).

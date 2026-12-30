@@ -1,87 +1,114 @@
 <div align="center">
 
-<img src="docs/hero-banner.png" alt="FocusLock — bloqueador de apps Android nativo" width="100%" />
+<img src="docs/banner.png" alt="FocusLock" width="100%">
 
-<br /><br />
+**Español** | [English](README.en.md)
 
-![Android](https://img.shields.io/badge/Android-Kotlin-3DDC84?style=for-the-badge&logo=android&logoColor=white&labelColor=0D0F16)
-![Kotlin](https://img.shields.io/badge/Kotlin-Nativo-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=0D0F16)
-![Privacy](https://img.shields.io/badge/Sin-anuncios_ni_cuentas-10B981?style=for-the-badge&labelColor=0D0F16)
-[![License: MIT](https://img.shields.io/badge/License-MIT-7F52FF?style=for-the-badge&labelColor=0D0F16)](LICENSE)
+Bloquea las apps que te distraen y administra tu tiempo como si fueran fichas de casino.
 
-<p>
-  <a href="#qué-hace">Qué hace</a> ·
-  <a href="#cómo-funciona">Cómo funciona</a> ·
-  <a href="#los-juegos">Los juegos</a> ·
-  <a href="#compilar-desde-el-código">Compilar</a> ·
-  <a href="#permisos-y-privacidad">Privacidad</a>
-</p>
+[![Release](https://img.shields.io/github/v/release/Danix29/FocusApp?label=release)](https://github.com/Danix29/FocusApp/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84)
+![Kotlin](https://img.shields.io/badge/Kotlin-native-7F52FF)
+[![MIT](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
+
+**[Descargar la última versión](https://github.com/Danix29/FocusApp/releases/latest/download/FocusLock.apk)**
 
 </div>
 
----
+## Índice
 
-App Android nativa (**Kotlin**) que bloquea las apps que te distraen. Para volver a usarlas tienes que **ganarle a la casa en un reto cognitivo o Blackjack** — todo **local**, sin anuncios ni cuentas. Internet solo se usa para buscar y descargar actualizaciones.
+- [Qué es](#qué-es)
+- [Pantallas](#pantallas)
+- [Cómo funciona](#cómo-funciona)
+- [Juegos](#juegos)
+- [Jugar con amigos](#jugar-con-amigos)
+- [Temas y ajustes](#temas-y-ajustes)
+- [Instalar](#instalar)
+- [Permisos y privacidad](#permisos-y-privacidad)
+- [Arquitectura](#arquitectura)
+- [Desarrollo](#desarrollo)
+- [Limitaciones](#limitaciones)
+- [Licencia](#licencia)
 
-## 🔄 Flujo interno
+## Qué es
 
-```mermaid
-flowchart LR
-    AS["AppBlockerService<br/>(AccessibilityService)"] --> RM["RestrictionManager<br/>(cupos y cooldowns)"]
-    RM --> BO["BlockOverlayActivity<br/>(pantalla de bloqueo)"]
-    BO --> G["BlackjackActivity /<br/>SimpleGameActivity"]
-    G --> DB[("HistoryDb (SQLite)<br/>+ SharedPreferences")]
-```
+Eliges las apps que te comen el tiempo y cada día recibes un saldo para usarlas. Cuando se acaba, se cierran hasta la recarga. El saldo se puede apostar en el casino de la app, recuperar resolviendo retos o jugarte contra tus amigos. Sin anuncios, sin compras y sin dinero real.
 
----
+## Pantallas
 
-## Qué hace
+| Inicio | Bloqueo | Ajustes y temas |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" alt="Inicio" width="230"> | <img src="docs/screenshots/lock.png" alt="Bloqueo" width="230"> | <img src="docs/screenshots/settings.png" alt="Ajustes y temas" width="230"> |
 
-- **Saldo diario:** cada día tienes 30 minutos (configurable) para las apps que elijas. Solo se gastan mientras las usas.
-- **Apuestas:** juega 1, 5, 10 minutos o todo en Blackjack, Cara o Cruz o Alto o Bajo.
-- **Retos:** gana minutos extra resolviendo cálculo mental, con un tope diario.
-- **Apps seguras (`SafeApps`):** llamadas y herramientas críticas nunca se bloquean.
-- **Mesa de casino:** cartas, moneda y dado animados, con música y efectos propios (`scripts/generate_audio.py`) que se pueden silenciar.
-- **Historial local** en SQLite.
-
-## Características
-
-| Módulo | Archivo principal | Responsabilidad |
-|---|---|---|
-| Detección | `service/AppBlockerService.kt` | Detecta apertura de apps restringidas |
-| Reglas | `restrict/RestrictionManager.kt` | Saldo diario, apuestas y minutos ganados |
-| Juegos | `games/BlackjackGame.kt`, `games/QuickGame.kt` | Lógica de retos para desbloquear |
-| Persistencia | `data/HistoryDb.kt`, `data/Prefs.kt` | SQLite local y preferencias |
-| Interfaz | `ui/*.kt` + `res/layout/*.xml` | Pantalla principal, selección, overlay, ajustes e historial |
+| Blackjack | Ruleta | Con amigos |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/blackjack.png" alt="Blackjack" width="230"> | <img src="docs/screenshots/roulette.png" alt="Ruleta" width="230"> | <img src="docs/screenshots/friends.png" alt="Con amigos" width="230"> |
 
 ## Cómo funciona
 
-El servicio de accesibilidad observa qué app está delante. Si está en tu lista, descuenta saldo mientras la pantalla está en uso y, al llegar a cero, lanza `BlockOverlayActivity`. El saldo se recarga a la hora de reinicio y los cambios de ajustes se aplican al día siguiente.
+```mermaid
+flowchart LR
+    A["Eliges apps"] --> B["Gastas saldo al usarlas"] --> C{"¿Queda saldo?"}
+    C -- Sí --> B
+    C -- No --> D["Pantalla de bloqueo"]
+    D --> E["Reto: ganas minutos"] --> B
+    B -.-> F["Casino o amigos: apuestas minutos"] -.-> B
+    G["Recarga diaria"] --> B
+```
 
-## Los juegos
+## Juegos
 
-- **Blackjack:** pago 1:1, empates para la banca, el crupier pide en 17 blando y su segunda carta está boca abajo hasta el final. La apuesta se retira al repartir: salir a media mano la pierde.
-- **Cara o Cruz / Alto o Bajo:** probabilidad de acierto configurable.
-- **Ruleta europea:** un solo cero; pagos ×2, ×3 y ×36.
-- **Tragaperras:** tres rodillos, retorno teórico cercano al 95 %.
-- **Póker (Jacks or Better):** una mano, un descarte.
-- **Bacará:** punto banco; jugador ×2, banca ×1,95, empate ×9.
-- **Memoria:** completa las parejas en 10 turnos para ganar minutos.
+| Juego | Reglas |
+|---|---|
+| Blackjack | Pago 1:1, empates para la banca, el crupier pide en 17 blando y su segunda carta va tapada. |
+| Cara o cruz, Alto o bajo | Probabilidad de acierto configurable. |
+| Ruleta europea | Un solo cero; pagos ×2, ×3 y ×36. |
+| Tragaperras | Tres rodillos, retorno teórico cercano al 95 %. |
+| Póker (Jacks or Better) | Una mano y un descarte. |
+| Bacará | Punto banco: jugador ×2, banca ×1,95, empate ×9. |
+| Cálculo y Memoria | No se apuesta: ganas minutos, con un tope diario. |
 
-Las ganancias no suben el saldo por encima de cuatro veces el saldo diario.
+La apuesta se retira al empezar. Las ganancias no suben el saldo por encima de cuatro veces el saldo diario.
 
 ## Jugar con amigos
 
-Perfil con apodo y código (sin email). Dos modalidades: **retos 1 contra 1** (moneda, dados o carta alta; caducan a las 48 h) y **mesa de blackjack** en directo para 2 a 4 jugadores, con 30 s por turno.
+Creas un perfil con apodo y código, sin email ni contraseña. Hay retos 1 contra 1 (moneda, dados o carta alta, caducan a las 48 h) y una mesa de blackjack en directo para 2 a 4 personas con 30 segundos por turno. El servidor reparte y decide.
 
-El servidor es un proyecto Supabase (`supabase/migrations`). Las tablas no están expuestas: solo se accede por funciones que comprueban el secreto del jugador, y el servidor reparte y decide. El saldo vive en cada móvil, así que un APK modificado podría mentir sobre él: es un juego entre amigos, no un sistema antitrampas. Para probar las reglas, ejecuta `supabase/tests/online_test.sql` en el editor SQL; termina con `ALL_TESTS_PASSED` y no guarda datos.
+## Temas y ajustes
 
-## Requisitos
+Cuatro temas (Tapete, Medianoche, Burdeos y Claro), música y efectos por separado, saldo diario, tope de retos, probabilidad de los juegos rápidos y hora de recarga. Las reglas cambian al día siguiente; la apariencia y el sonido, al momento.
 
-- **Android Studio** (con SDK de Android y Kotlin) o **JDK 17+** con Gradle Wrapper incluido.
-- Dispositivo o emulador Android.
+## Instalar
 
-## Compilar desde el código
+1. Descarga [`FocusLock.apk`](https://github.com/Danix29/FocusApp/releases/latest/download/FocusLock.apk) o escanea el QR de **Compartir la app**.
+2. Ábrela y activa el servicio de accesibilidad cuando te lo pida.
+3. Las siguientes versiones se instalan solas. La primera vez Android pide permitirlo.
+
+## Permisos y privacidad
+
+| Permiso | Para qué |
+|---|---|
+| `BIND_ACCESSIBILITY_SERVICE` | Saber qué app está delante. No lee el contenido de la pantalla. |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Buscar actualizaciones y jugar con amigos. |
+| `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Instalar las actualizaciones de la propia app. |
+| `RECEIVE_BOOT_COMPLETED` | Seguir buscando versiones tras reiniciar. |
+
+El uso de tus apps y tu historial no salen del móvil. Solo si creas un perfil online se guardan en el servidor tu apodo, tus amistades, tus apuestas y sus resultados.
+
+## Arquitectura
+
+| Parte | Dónde |
+|---|---|
+| Detección y cobro de tiempo | `service/AppBlockerService.kt`, `service/BlockMonitor.kt` |
+| Saldo, apuestas y recarga | `restrict/RestrictionManager.kt` |
+| Reglas de los juegos | `games/` |
+| Cliente online | `online/` |
+| Actualizaciones | `update/` |
+| Servidor (Supabase) y sus pruebas | `supabase/migrations`, `supabase/tests` |
+
+## Desarrollo
+
+Requiere JDK 17 y el SDK de Android.
 
 ```bash
 git clone https://github.com/Danix29/FocusApp.git
@@ -89,49 +116,15 @@ cd FocusApp
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-El APK generado quedará en `app/build/outputs/apk/debug/app-debug.apk`.
+Publicar una versión: una vez, `scripts/setup-signing.ps1`; después, cada etiqueta `vX.Y.Z` la compila, firma y publica.
 
-## Instalar en un móvil
+## Limitaciones
 
-1. Descarga [`FocusLock.apk`](https://github.com/Danix29/FocusApp/releases/latest/download/FocusLock.apk) (o escanea el QR de **Compartir la app**) e instálalo.
-2. Abre **FocusLock** y activa el **Servicio de Accesibilidad** cuando te lo pida.
-
-## Actualizaciones
-
-La app busca versiones nuevas al abrirse y dos veces al día, verifica el SHA-256 de la descarga y la instala. La primera vez Android pide permitir que FocusLock instale apps.
-
-## Publicar una versión
-
-Una sola vez, crea la clave de firma:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/setup-signing.ps1
-```
-
-Después, cada etiqueta `vX.Y.Z` publica la versión:
-
-```bash
-git tag v1.1.0 && git push origin v1.1.0
-```
-
-## Permisos y privacidad
-
-| Permiso | Para qué |
-|---|---|
-| `BIND_ACCESSIBILITY_SERVICE` | Detectar la app abierta. No lee el contenido de la pantalla. Revocable desde Ajustes. |
-| `INTERNET` | Buscar y descargar actualizaciones desde GitHub Releases. |
-| `ACCESS_NETWORK_STATE` | Buscar actualizaciones solo cuando hay red. |
-| `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Instalar la actualización de la propia app. |
-| `RECEIVE_BOOT_COMPLETED` | Mantener la búsqueda periódica tras reiniciar. |
-
-Los datos de uso (`SharedPreferences` + SQLite) no salen del dispositivo.
-
-## Limitaciones conocidas
-
-- Es una herramienta de autodisciplina, no un control parental a prueba de manipulaciones: se puede desactivar desde Ajustes.
-- Existe un instante mínimo entre la apertura de la app bloqueada y la aparición del overlay.
-- Las versiones publicadas se firman con la clave del autor; una compilación local (`debug`) no puede actualizarse sobre ellas.
+- Es una herramienta de autodisciplina: se puede desactivar desde los ajustes de Android.
+- Hay un instante entre abrir la app bloqueada y la pantalla de bloqueo.
+- En el modo online el saldo vive en cada móvil, así que un APK modificado podría mentir. Es un juego entre amigos.
+- Una compilación local (`debug`) no puede actualizarse sobre una versión publicada.
 
 ## Licencia
 
-Distribuido bajo la licencia **[MIT](LICENSE)**.
+Distribuido bajo la licencia [MIT](LICENSE).

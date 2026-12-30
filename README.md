@@ -110,6 +110,7 @@ git tag v1.1.0 && git push origin v1.1.0
 |---|---|
 | `BIND_ACCESSIBILITY_SERVICE` | Detectar la app abierta. No lee el contenido de la pantalla. Revocable desde Ajustes. |
 | `INTERNET` | Buscar y descargar actualizaciones desde GitHub Releases. |
+| `ACCESS_NETWORK_STATE` | Buscar actualizaciones solo cuando hay red. |
 | `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Instalar la actualización de la propia app. |
 | `RECEIVE_BOOT_COMPLETED` | Mantener la búsqueda periódica tras reiniciar. |
 

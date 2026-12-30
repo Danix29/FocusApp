@@ -17,8 +17,8 @@ class SlotsActivity : BettingActivity() {
 
         reels.forEach { it.text = SlotSymbol.SEVEN.face }
         binding.tvPaytable.text = SlotSymbol.values().joinToString("\n") {
-            "${it.face}${it.face}${it.face}  ×${it.triple.toInt()}"
-        } + "\nDos 🍒  ×2"
+            "${it.face}  ${it.face}  ${it.face}    ×${it.triple.toInt()}"
+        } + "\nDos ${SlotSymbol.CHERRY.face}    ×2"
         bindSoundToggle(binding.btnSound)
         binding.btnExit.setOnClickListener { finish() }
         ready()

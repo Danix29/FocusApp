@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.focuslock.app.databinding.ActivityMainBinding
 import com.focuslock.app.games.CoinFlipGame
 import com.focuslock.app.games.DiceGame
+import com.focuslock.app.online.Online
 import com.focuslock.app.restrict.RestrictionManager
 import com.focuslock.app.service.AppBlockerService
 import com.focuslock.app.update.Updater
@@ -54,6 +55,9 @@ class MainActivity : AppCompatActivity() {
         ).forEach { (button, screen) ->
             button.setOnClickListener { startActivity(Intent(this, screen)) }
         }
+        binding.btnOnline.setOnClickListener {
+            startActivity(Intent(this, OnlineActivity::class.java))
+        }
         binding.btnSelectApps.setOnClickListener {
             startActivity(Intent(this, AppSelectionActivity::class.java))
         }
@@ -80,6 +84,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Collects what friends' bets have won or lost since the last visit.
+        Online.sync(applicationContext)
         handler.post(tick)
         val appContext = applicationContext
         thread(name = "update-check") { Updater.fetch(appContext) }

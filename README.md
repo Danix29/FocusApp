@@ -70,6 +70,12 @@ El servicio de accesibilidad observa qué app está delante. Si está en tu list
 
 Las ganancias no suben el saldo por encima de cuatro veces el saldo diario.
 
+## Jugar con amigos
+
+Perfil con apodo y código (sin email). Dos modalidades: **retos 1 contra 1** (moneda, dados o carta alta; caducan a las 48 h) y **mesa de blackjack** en directo para 2 a 4 jugadores, con 30 s por turno.
+
+El servidor es un proyecto Supabase (`supabase/migrations`). Las tablas no están expuestas: solo se accede por funciones que comprueban el secreto del jugador, y el servidor reparte y decide. El saldo vive en cada móvil, así que un APK modificado podría mentir sobre él: es un juego entre amigos, no un sistema antitrampas. Para probar las reglas, ejecuta `supabase/tests/online_test.sql` en el editor SQL; termina con `ALL_TESTS_PASSED` y no guarda datos.
+
 ## Requisitos
 
 - **Android Studio** (con SDK de Android y Kotlin) o **JDK 17+** con Gradle Wrapper incluido.

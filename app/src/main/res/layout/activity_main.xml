@@ -195,6 +195,13 @@
             android:text="🧩\nMemoria" />
         </LinearLayout>
         <Button
+            android:id="@+id/btnOnline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="🤝  Jugar con amigos" />
+
+        <Button
             android:id="@+id/btnSelectApps"
             style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"

@@ -69,14 +69,22 @@ object RestrictionManager {
 
     /** [multiplier] is what each staked minute returns: 0 loses, 1 is a push. */
     fun settleBet(gameType: String, minutes: Int, multiplier: Double) {
-        if (multiplier > 0) {
-            val balance = balanceMillis()
-            // Jackpots must not undo the limit; a balance already above the cap is kept.
-            val cap = store.settings.dailyBankMinutes * MAX_BANKS * MINUTE_MS
-            val paid = balance + (minutes * multiplier * MINUTE_MS).toLong()
-            store.balanceMillis = paid.coerceAtMost(maxOf(cap, balance))
-        }
+        if (multiplier > 0) credit((minutes * multiplier * MINUTE_MS).toLong())
         log.insertGameSession(gameType, multiplier > 1, minutes, balanceMinutes())
+    }
+
+    /** A stake (negative) or a payout (positive) decided on the server. */
+    fun applyOnline(minutes: Int) {
+        if (minutes < 0) return spend(-minutes * MINUTE_MS)
+        credit(minutes * MINUTE_MS)
+        log.insertGameSession("online", true, 0, balanceMinutes())
+    }
+
+    /** Jackpots must not undo the limit; a balance already above the cap is kept. */
+    private fun credit(millis: Long) {
+        val balance = balanceMillis()
+        val cap = store.settings.dailyBankMinutes * MAX_BANKS * MINUTE_MS
+        store.balanceMillis = (balance + millis).coerceAtMost(maxOf(cap, balance))
     }
 
     fun earnRemainingMinutes(): Int {

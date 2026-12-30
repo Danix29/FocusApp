@@ -2,108 +2,100 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@color/background"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp">
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
             android:text="Ajustes"
             android:textColor="@color/textPrimary"
-            android:textSize="22sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
-
+        <TextView
+            android:id="@+id/tvApplies"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/warning"
+            android:textSize="14sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:text="La probabilidad de ganar aplica a Cara/Cruz y Dados. El Blackjack tiene su propia ventaja de la banca por reglas."
-            android:textColor="@color/textSecondary"
-            android:textSize="13sp" />
-
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Minutos al día"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/etDailyBank"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Probabilidad de ganar (%)"
-            android:textColor="@color/textPrimary" />
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Máximo de minutos ganables con retos"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/etEarnCap"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Probabilidad de ganar en Cara/Cruz y Dados (%)"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
         <EditText
             android:id="@+id/etWinProbability"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:importantForAutofill="no"
             android:inputType="number" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Minutos libres al ganar"
-            android:textColor="@color/textPrimary" />
-        <EditText
-            android:id="@+id/etFreeWindow"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Multiplicador de penalización al perder (%, 180 = x1.8)"
-            android:textColor="@color/textPrimary" />
-        <EditText
-            android:id="@+id/etPenaltyMultiplier"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Penalización base (minutos)"
-            android:textColor="@color/textPrimary" />
-        <EditText
-            android:id="@+id/etBasePenalty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Tope máximo de penalización (minutos)"
-            android:textColor="@color/textPrimary" />
-        <EditText
-            android:id="@+id/etMaxPenalty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
             android:text="Hora de reinicio diario (0-23)"
-            android:textColor="@color/textPrimary" />
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
         <EditText
             android:id="@+id/etResetHour"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:importantForAutofill="no"
             android:inputType="number" />
-
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Guardar" />
+            android:layout_marginTop="24dp"
+            android:minHeight="56dp"
+            android:text="Guardar"
+            android:textSize="16sp" />
 
     </LinearLayout>
 </ScrollView>

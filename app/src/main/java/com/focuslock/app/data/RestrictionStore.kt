@@ -1,23 +1,23 @@
 package com.focuslock.app.data
 
-/** State and settings the restriction rules read and write. */
+data class GameSettings(
+    val dailyBankMinutes: Int = 30,
+    val dailyEarnCapMinutes: Int = 15,
+    val winProbabilityPercent: Int = 45,
+    val dailyResetHour: Int = 4
+)
+
+/** State the restriction rules read and write. */
 interface RestrictionStore {
-    var winProbabilityPercent: Int
-    var freeWindowMinutes: Int
-    var penaltyMultiplierPercent: Int
-    var basePenaltyMinutes: Int
-    var maxPenaltyMinutes: Int
-    var dailyResetHour: Int
-    var currentPenaltyMinutes: Int
-    var freeWindowEndsAt: Long
-    var retryAvailableAt: Long
-    var lastResetEpochDay: Long
-    var lossStreak: Int
+    var settings: GameSettings
+    /** Saved by the user but not applied until the next daily reset. */
+    var pendingSettings: GameSettings?
+    var balanceMillis: Long
+    var earnedTodayMinutes: Int
+    var lastResetDay: Int
     var blockedApps: Set<String>
-    /** Game type of a dealt hand whose result is not recorded yet. */
-    var pendingGame: String?
 }
 
 interface SessionLog {
-    fun insertGameSession(gameType: String, won: Boolean, penaltyBeforeMin: Int, penaltyAfterMin: Int)
+    fun insertGameSession(gameType: String, won: Boolean, betMin: Int, balanceAfterMin: Int)
 }

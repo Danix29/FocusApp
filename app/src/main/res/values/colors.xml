@@ -9,4 +9,9 @@
     <color name="warning">#FB8C00</color>
     <color name="textPrimary">#FFFFFF</color>
     <color name="textSecondary">#B0B0B0</color>
+    <color name="felt">#0B5D33</color>
+    <color name="feltText">#C8E6C9</color>
+    <color name="gold">#FFD54F</color>
+    <color name="cardRed">#C62828</color>
+    <color name="cardBlack">#1B1B1B</color>
 </resources>

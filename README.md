@@ -37,34 +37,30 @@ flowchart LR
 
 ## Qué hace
 
-- **Bloqueo inmediato** de cualquier app elegida mediante el Servicio de Accesibilidad nativo de Android (`BIND_ACCESSIBILITY_SERVICE`).
-- **Desbloqueo por reto:** supera a la casa en **Blackjack** o en un reto rápido para conseguir tiempo limitado de acceso.
-- **Apps seguras garantizadas (`SafeApps`):** llamadas, emergencias y herramientas críticas nunca quedan bloqueadas.
-- **Historial y límites locales:** estadísticas de intentos, victorias, derrotas y penalizaciones en SQLite local (`HistoryDb.kt`).
+- **Saldo diario:** cada día tienes 30 minutos (configurable) para las apps que elijas. Solo se gastan mientras las usas.
+- **Apuestas:** juega 1, 5, 10 minutos o todo en Blackjack, Cara o Cruz o Alto o Bajo.
+- **Retos:** gana minutos extra resolviendo cálculo mental, con un tope diario.
+- **Apps seguras (`SafeApps`):** llamadas y herramientas críticas nunca se bloquean.
+- **Historial local** en SQLite.
 
 ## Características
 
 | Módulo | Archivo principal | Responsabilidad |
 |---|---|---|
 | Detección | `service/AppBlockerService.kt` | Detecta apertura de apps restringidas |
-| Reglas | `restrict/RestrictionManager.kt` | Controla bloqueos, rachas y tiempos de penalización |
+| Reglas | `restrict/RestrictionManager.kt` | Saldo diario, apuestas y minutos ganados |
 | Juegos | `games/BlackjackGame.kt`, `games/QuickGame.kt` | Lógica de retos para desbloquear |
 | Persistencia | `data/HistoryDb.kt`, `data/Prefs.kt` | SQLite local y preferencias |
 | Interfaz | `ui/*.kt` + `res/layout/*.xml` | Pantalla principal, selección, overlay, ajustes e historial |
 
 ## Cómo funciona
 
-El servicio de accesibilidad observa qué app pasa a primer plano. Si pertenece a la lista de bloqueo configurada por el usuario y no tiene una ventana de desbloqueo activa, lanza `BlockOverlayActivity`. Si la ventana caduca con la app todavía abierta, se bloquea en ese momento.
+El servicio de accesibilidad observa qué app está delante. Si está en tu lista, descuenta saldo mientras la pantalla está en uso y, al llegar a cero, lanza `BlockOverlayActivity`. El saldo se recarga a la hora de reinicio y los cambios de ajustes se aplican al día siguiente.
 
 ## Los juegos
 
-- **Blackjack:** reglas clásicas a favor de la casa (pago 1:1, empates para la banca, crupier pide en 17 blando). Salir con una mano a medias cuenta como derrota.
-- **Reto rápido (`SimpleGameActivity`):** prueba cognitiva ágil con probabilidad de acierto configurable (`winProbabilityPercent`).
-
-| Parámetro | Clave | Valor por defecto |
-|---|---|---|
-| Tope máximo de penalización | `maxPenaltyMinutes` | `120 min` |
-| Hora de reinicio diario | `dailyResetHour` | `4 (04:00)` |
+- **Blackjack:** pago 1:1, empates para la banca, el crupier pide en 17 blando y su segunda carta está boca abajo hasta el final. La apuesta se retira al repartir: salir a media mano la pierde.
+- **Cara o Cruz / Alto o Bajo:** probabilidad de acierto configurable.
 
 ## Requisitos
 

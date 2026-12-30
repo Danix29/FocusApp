@@ -1,13 +1,14 @@
 package com.focuslock.app
 
+import com.focuslock.app.data.GameSettings
 import com.focuslock.app.games.BlackjackGame
 import com.focuslock.app.games.BlackjackRound
 import com.focuslock.app.games.CoinFlipGame
-import com.focuslock.app.games.playAndRecord
+import com.focuslock.app.games.playWithBet
 import com.focuslock.app.restrict.RestrictionManager
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RoundTest {
@@ -15,69 +16,53 @@ class RoundTest {
     private val harness = Harness()
     private val log = harness.log
 
-    private fun round(vararg ranks: Int) = BlackjackRound(BlackjackGame(newShoe = stackedShoe(*ranks)))
+    private fun round(bet: Int, vararg ranks: Int) =
+        BlackjackRound.deal(bet) { BlackjackGame(newShoe = stackedShoe(*ranks)) }
+
+    private fun balance() = RestrictionManager.balanceMillis()
 
     @Test
-    fun `quick game result is recorded as soon as it is played`() {
-        harness.store.winProbabilityPercent = 0
+    fun `quick game pays according to the result`() {
+        harness.store.settings = GameSettings(winProbabilityPercent = 0)
 
-        CoinFlipGame.playAndRecord()
+        assertNotNull(CoinFlipGame.playWithBet(5))
 
-        assertEquals(listOf(Session("coin_flip", false, 5, 9)), log.sessions)
-        assertFalse(RestrictionManager.canPlayNow())
+        assertEquals(minutes(25), balance())
     }
 
     @Test
-    fun `losing blackjack hand is recorded without further input`() {
-        val round = round(10, 10, 6, 7, 13)
+    fun `quick game is refused without enough balance`() {
+        assertNull(CoinFlipGame.playWithBet(31))
+        assertEquals(0, log.sessions.size)
+    }
+
+    @Test
+    fun `leaving a hand loses the stake`() {
+        round(10, 10, 10, 6, 7)
+
+        assertEquals(minutes(20), balance())
+    }
+
+    @Test
+    fun `losing hand is settled once`() {
+        val round = round(5, 10, 10, 6, 7, 13)!!
 
         round.hit()
-
-        assertEquals(listOf(Session("blackjack", false, 5, 9)), log.sessions)
-    }
-
-    @Test
-    fun `natural is recorded on deal`() {
-        round(1, 9, 13, 7)
-
-        assertEquals(listOf(Session("blackjack", true, 5, 5)), log.sessions)
-    }
-
-    @Test
-    fun `finished hand is recorded only once`() {
-        val round = round(10, 10, 9, 7)
-
-        round.stand()
-        round.stand()
         round.hit()
-        RestrictionManager.settleAbandonedRound()
+        round.stand()
 
-        assertEquals(1, log.sessions.size)
+        assertEquals(listOf(Session("blackjack", false, 5, 25)), log.sessions)
     }
 
     @Test
-    fun `abandoned hand counts as a loss`() {
-        round(10, 10, 6, 7)
+    fun `natural is paid on deal`() {
+        round(5, 1, 9, 13, 7)
 
-        RestrictionManager.settleAbandonedRound()
-
-        assertEquals(listOf(Session("blackjack", false, 5, 9)), log.sessions)
-        assertFalse(RestrictionManager.canPlayNow())
+        assertEquals(minutes(35), balance())
     }
 
     @Test
-    fun `dealing again settles the previous unfinished hand`() {
-        round(10, 10, 6, 7)
-
-        round(10, 10, 6, 7)
-
-        assertEquals(1, log.sessions.size)
-    }
-
-    @Test
-    fun `nothing is settled when no hand is open`() {
-        RestrictionManager.settleAbandonedRound()
-
-        assertTrue(log.sessions.isEmpty())
+    fun `hand is not dealt without enough balance`() {
+        assertNull(round(31, 10, 10, 6, 7))
     }
 }

@@ -1,11 +1,15 @@
 package com.focuslock.app.restrict
 
+import com.focuslock.app.data.GameSettings
 import com.focuslock.app.data.Prefs
 import com.focuslock.app.data.RestrictionStore
 import com.focuslock.app.data.SessionLog
 import java.util.Calendar
 
+/** The daily time wallet: what can be spent, bet and earned. */
 object RestrictionManager {
+
+    const val MINUTE_MS = 60_000L
 
     private lateinit var log: SessionLog
     private lateinit var store: RestrictionStore
@@ -21,92 +25,88 @@ object RestrictionManager {
         clock = now
     }
 
-    fun isFree(): Boolean {
+    fun now(): Long = clock()
+
+    fun balanceMillis(): Long {
         maybeDailyReset()
-        return clock() < store.freeWindowEndsAt
+        return store.balanceMillis
+    }
+
+    /** Whole minutes available to bet. */
+    fun balanceMinutes(): Int = (balanceMillis() / MINUTE_MS).toInt()
+
+    fun settings(): GameSettings {
+        maybeDailyReset()
+        return store.settings
+    }
+
+    fun pendingSettings(): GameSettings? {
+        maybeDailyReset()
+        return store.pendingSettings
+    }
+
+    /** Takes effect at the next reset, so it cannot be used to escape today's limit. */
+    fun updateSettings(settings: GameSettings) {
+        maybeDailyReset()
+        store.pendingSettings = settings.takeUnless { it == store.settings }
     }
 
     fun isSelected(packageName: String): Boolean = store.blockedApps.contains(packageName)
 
-    fun isAppBlocked(packageName: String): Boolean {
-        if (!isSelected(packageName)) return false
-        return !isFree()
+    fun isAppBlocked(packageName: String): Boolean = isSelected(packageName) && balanceMillis() <= 0
+
+    fun spend(millis: Long) {
+        store.balanceMillis = (balanceMillis() - millis).coerceAtLeast(0)
     }
 
-    fun freeMillisRemaining(): Long =
-        (store.freeWindowEndsAt - clock()).coerceAtLeast(0)
+    /** Takes the stake up front, so abandoning a round loses it. */
+    fun placeBet(minutes: Int): Boolean {
+        if (minutes < 1 || minutes > balanceMinutes()) return false
+        store.balanceMillis -= minutes * MINUTE_MS
+        return true
+    }
 
-    fun canPlayNow(): Boolean {
+    fun settleBet(gameType: String, minutes: Int, won: Boolean) {
+        if (won) store.balanceMillis = balanceMillis() + 2 * minutes * MINUTE_MS
+        log.insertGameSession(gameType, won, minutes, balanceMinutes())
+    }
+
+    fun earnRemainingMinutes(): Int {
         maybeDailyReset()
-        return clock() >= store.retryAvailableAt
+        return (store.settings.dailyEarnCapMinutes - store.earnedTodayMinutes).coerceAtLeast(0)
     }
 
-    fun retryMillisRemaining(): Long =
-        (store.retryAvailableAt - clock()).coerceAtLeast(0)
-
-    fun currentPenaltyMinutes(): Int {
-        maybeDailyReset()
-        return store.currentPenaltyMinutes
-    }
-
-    fun winProbability(): Float = store.winProbabilityPercent / 100f
-
-    fun recordWin(gameType: String) {
-        maybeDailyReset()
-        store.pendingGame = null
-        val before = store.currentPenaltyMinutes
-        store.freeWindowEndsAt = clock() + store.freeWindowMinutes * 60_000L
-        store.currentPenaltyMinutes = store.basePenaltyMinutes
-        store.retryAvailableAt = 0L
-        store.lossStreak = 0
-        log.insertGameSession(gameType, true, before, store.basePenaltyMinutes)
-    }
-
-    fun recordLoss(gameType: String) {
-        maybeDailyReset()
-        store.pendingGame = null
-        val before = store.currentPenaltyMinutes
-        val multiplier = store.penaltyMultiplierPercent / 100f
-        val next = (before * multiplier).toInt()
-            .coerceAtLeast(before + 1)
-            .coerceAtMost(store.maxPenaltyMinutes)
-        store.currentPenaltyMinutes = next
-        store.retryAvailableAt = clock() + next * 60_000L
-        store.lossStreak += 1
-        log.insertGameSession(gameType, false, before, next)
-    }
-
-    /** Marks a hand as dealt; leaving it unfinished is settled as a loss. */
-    fun startRound(gameType: String) {
-        settleAbandonedRound()
-        store.pendingGame = gameType
-    }
-
-    fun settleAbandonedRound() {
-        store.pendingGame?.let(::recordLoss)
-    }
-
-    fun maybeDailyReset() {
-        val today = todayEpochDay()
-        if (store.lastResetEpochDay != today && isPastResetHour()) {
-            store.currentPenaltyMinutes = store.basePenaltyMinutes
-            store.retryAvailableAt = 0L
-            store.lossStreak = 0
-            store.lastResetEpochDay = today
+    /** @return the minutes actually granted, limited by the daily cap. */
+    fun earn(minutes: Int): Int {
+        val granted = minutes.coerceIn(0, earnRemainingMinutes())
+        if (granted > 0) {
+            store.earnedTodayMinutes += granted
+            store.balanceMillis += granted * MINUTE_MS
+            log.insertGameSession("reto", true, 0, balanceMinutes())
         }
+        return granted
     }
 
-    private fun isPastResetHour(): Boolean {
-        val cal = Calendar.getInstance().apply { timeInMillis = clock() }
-        return cal.get(Calendar.HOUR_OF_DAY) >= store.dailyResetHour
+    fun winProbability(): Float = settings().winProbabilityPercent / 100f
+
+    private fun maybeDailyReset() {
+        // Only move forward: turning the clock back must not refill the wallet.
+        if (dayKey(store.settings.dailyResetHour) <= store.lastResetDay) return
+        store.pendingSettings?.let {
+            store.settings = it
+            store.pendingSettings = null
+        }
+        store.lastResetDay = dayKey(store.settings.dailyResetHour)
+        store.balanceMillis = store.settings.dailyBankMinutes * MINUTE_MS
+        store.earnedTodayMinutes = 0
     }
 
-    private fun todayEpochDay(): Long {
-        val cal = Calendar.getInstance().apply { timeInMillis = clock() }
-        cal.set(Calendar.HOUR_OF_DAY, 0)
-        cal.set(Calendar.MINUTE, 0)
-        cal.set(Calendar.SECOND, 0)
-        cal.set(Calendar.MILLISECOND, 0)
-        return cal.timeInMillis / 86_400_000L
+    /** A day starts at the reset hour, not at midnight. */
+    private fun dayKey(resetHour: Int): Int {
+        val calendar = Calendar.getInstance().apply {
+            timeInMillis = clock()
+            add(Calendar.HOUR_OF_DAY, -resetHour)
+        }
+        return calendar.get(Calendar.YEAR) * 1000 + calendar.get(Calendar.DAY_OF_YEAR)
     }
 }

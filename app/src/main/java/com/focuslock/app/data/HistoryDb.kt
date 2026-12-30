@@ -20,7 +20,7 @@ data class EventRecord(
 )
 
 class HistoryDb(context: Context) :
-    SQLiteOpenHelper(context.applicationContext, "focuslock_history.db", null, 1) {
+    SQLiteOpenHelper(context.applicationContext, "focuslock_history.db", null, 1), SessionLog {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -53,7 +53,7 @@ class HistoryDb(context: Context) :
         onCreate(db)
     }
 
-    fun insertGameSession(gameType: String, won: Boolean, penaltyBeforeMin: Int, penaltyAfterMin: Int) {
+    override fun insertGameSession(gameType: String, won: Boolean, penaltyBeforeMin: Int, penaltyAfterMin: Int) {
         val values = ContentValues().apply {
             put("game_type", gameType)
             put("won", if (won) 1 else 0)

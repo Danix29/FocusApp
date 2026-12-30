@@ -36,8 +36,9 @@ class HistoryActivity : AppCompatActivity() {
             val line = TextView(this)
             val icon = if (session.won) "✅" else "❌"
             val dateText = format.format(Date(session.timestamp))
+            val bet = if (session.betMin > 0) "apuesta ${session.betMin} min" else "minutos ganados"
             line.text =
-                "$icon ${session.gameType} — $dateText — ${session.penaltyBeforeMin}→${session.penaltyAfterMin} min"
+                "$icon ${session.gameType} — $dateText — $bet, saldo ${session.balanceAfterMin} min"
             line.setTextColor(getColor(com.focuslock.app.R.color.textPrimary))
             line.setPadding(0, 8, 0, 8)
             binding.containerHistory.addView(line)

@@ -6,7 +6,7 @@ import com.focuslock.app.databinding.ActivitySimpleGameBinding
 import com.focuslock.app.games.CoinFlipGame
 import com.focuslock.app.games.DiceGame
 import com.focuslock.app.games.QuickGame
-import com.focuslock.app.games.playAndRecord
+import com.focuslock.app.games.playWithBet
 import com.focuslock.app.restrict.RestrictionManager
 
 class SimpleGameActivity : AppCompatActivity() {
@@ -24,24 +24,18 @@ class SimpleGameActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         game = if (intent.getStringExtra(EXTRA_GAME_ID) == DiceGame.id) DiceGame else CoinFlipGame
-
         binding.tvGameTitle.text = game.displayName
-        binding.tvGameDescription.text =
-            "Si ganas, sumas tiempo libre. Si pierdes, tu penalización se multiplica."
+        binding.btnExit.setOnClickListener { finish() }
+        render()
+    }
 
-        binding.btnPlay.setOnClickListener {
-            if (!RestrictionManager.canPlayNow()) return@setOnClickListener finish()
-            val result = game.playAndRecord()
-            binding.tvResult.text = if (result.won) {
-                "${result.detail}\n¡Ganaste!"
-            } else {
-                "${result.detail}\nPerdiste."
-            }
-            binding.tvResult.visibility = android.view.View.VISIBLE
-            binding.btnPlay.visibility = android.view.View.GONE
-            binding.btnContinue.visibility = android.view.View.VISIBLE
+    private fun render() {
+        binding.tvBalance.text = "Saldo: ${formatTime(RestrictionManager.balanceMillis())}"
+        binding.bet.bind { stake ->
+            val result = game.playWithBet(stake) ?: return@bind render()
+            val outcome = if (result.won) "Ganas $stake min" else "Pierdes $stake min"
+            binding.tvResult.text = "${result.detail}\n$outcome"
+            render()
         }
-
-        binding.btnContinue.setOnClickListener { finish() }
     }
 }

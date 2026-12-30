@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Bloquea tus apps de distracción. Para usarlas, vence a la máquina."
+            android:text="Tienes un saldo de minutos para tus apps de distracción. Apuéstalo o gana más."
             android:textColor="@color/textSecondary"
             android:textSize="14sp" />
 
@@ -65,7 +65,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Estado actual"
+                android:text="Tu saldo de hoy"
                 android:textColor="@color/textSecondary"
                 android:textSize="13sp" />
 
@@ -96,6 +96,38 @@
             android:layout_marginTop="16dp"
             android:backgroundTint="@color/success"
             android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnBlackjack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:minHeight="56dp"
+            android:text="🃏  Blackjack"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/btnCoinFlip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:text="🪙  Cara o cruz"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/btnDice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:text="🎲  Alto o bajo"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/btnChallenge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:textSize="16sp" />
 
         <Button
             android:id="@+id/btnSelectApps"

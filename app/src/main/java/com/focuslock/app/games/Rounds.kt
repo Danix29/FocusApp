@@ -2,46 +2,42 @@ package com.focuslock.app.games
 
 import com.focuslock.app.restrict.RestrictionManager
 
-/**
- * A blackjack hand whose result is recorded the moment it is decided, so
- * leaving the screen cannot undo it.
- */
-class BlackjackRound(val game: BlackjackGame) {
+/** A blackjack hand with a stake, paid the moment it is decided. */
+class BlackjackRound private constructor(val game: BlackjackGame, val bet: Int) {
 
-    private var recorded = false
-
-    init {
-        RestrictionManager.startRound(GAME_TYPE)
-        recordIfFinished()
-    }
+    private var settled = false
 
     fun hit() {
         game.hit()
-        recordIfFinished()
+        settleIfFinished()
     }
 
     fun stand() {
         game.stand()
-        recordIfFinished()
+        settleIfFinished()
     }
 
-    private fun recordIfFinished() {
-        if (recorded || !game.finished) return
-        recorded = true
-        if (game.playerWon) {
-            RestrictionManager.recordWin(GAME_TYPE)
-        } else {
-            RestrictionManager.recordLoss(GAME_TYPE)
+    private fun settleIfFinished() {
+        if (settled || !game.finished) return
+        settled = true
+        RestrictionManager.settleBet(GAME_TYPE, bet, game.playerWon)
+    }
+
+    companion object {
+        private const val GAME_TYPE = "blackjack"
+
+        /** @return null if the balance does not cover the bet. */
+        fun deal(bet: Int, newGame: () -> BlackjackGame = { BlackjackGame() }): BlackjackRound? {
+            if (!RestrictionManager.placeBet(bet)) return null
+            return BlackjackRound(newGame(), bet).also { it.settleIfFinished() }
         }
-    }
-
-    private companion object {
-        const val GAME_TYPE = "blackjack"
     }
 }
 
-fun QuickGame.playAndRecord(): GameResult {
+/** @return null if the balance does not cover the bet. */
+fun QuickGame.playWithBet(bet: Int): GameResult? {
+    if (!RestrictionManager.placeBet(bet)) return null
     val result = play(RestrictionManager.winProbability())
-    if (result.won) RestrictionManager.recordWin(id) else RestrictionManager.recordLoss(id)
+    RestrictionManager.settleBet(id, bet, result.won)
     return result
 }

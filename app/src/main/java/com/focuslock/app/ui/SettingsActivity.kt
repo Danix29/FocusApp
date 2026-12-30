@@ -3,8 +3,9 @@ package com.focuslock.app.ui
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.focuslock.app.data.Prefs
+import com.focuslock.app.data.GameSettings
 import com.focuslock.app.databinding.ActivitySettingsBinding
+import com.focuslock.app.restrict.RestrictionManager
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -15,39 +16,35 @@ class SettingsActivity : AppCompatActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.etWinProbability.setText(Prefs.winProbabilityPercent.toString())
-        binding.etFreeWindow.setText(Prefs.freeWindowMinutes.toString())
-        binding.etPenaltyMultiplier.setText(Prefs.penaltyMultiplierPercent.toString())
-        binding.etBasePenalty.setText(Prefs.basePenaltyMinutes.toString())
-        binding.etMaxPenalty.setText(Prefs.maxPenaltyMinutes.toString())
-        binding.etResetHour.setText(Prefs.dailyResetHour.toString())
+        val current = RestrictionManager.settings()
+        val shown = RestrictionManager.pendingSettings() ?: current
+        binding.etDailyBank.setText(shown.dailyBankMinutes.toString())
+        binding.etEarnCap.setText(shown.dailyEarnCapMinutes.toString())
+        binding.etWinProbability.setText(shown.winProbabilityPercent.toString())
+        binding.etResetHour.setText(shown.dailyResetHour.toString())
+        binding.tvApplies.text =
+            "Los cambios se aplican mañana, a las %02d:00.".format(current.dailyResetHour)
 
         binding.btnSave.setOnClickListener { save() }
     }
 
     private fun save() {
-        val winProbability = binding.etWinProbability.text.toString().toIntOrNull()
-        val freeWindow = binding.etFreeWindow.text.toString().toIntOrNull()
-        val multiplier = binding.etPenaltyMultiplier.text.toString().toIntOrNull()
-        val basePenalty = binding.etBasePenalty.text.toString().toIntOrNull()
-        val maxPenalty = binding.etMaxPenalty.text.toString().toIntOrNull()
-        val resetHour = binding.etResetHour.text.toString().toIntOrNull()
-
-        if (winProbability == null || freeWindow == null || multiplier == null ||
-            basePenalty == null || maxPenalty == null || resetHour == null
-        ) {
+        val values = listOf(binding.etDailyBank, binding.etEarnCap, binding.etWinProbability, binding.etResetHour)
+            .map { it.text.toString().toIntOrNull() }
+        if (values.any { it == null }) {
             Toast.makeText(this, "Revisa los campos, hay valores inválidos.", Toast.LENGTH_SHORT).show()
             return
         }
-
-        Prefs.winProbabilityPercent = winProbability.coerceIn(1, 95)
-        Prefs.freeWindowMinutes = freeWindow.coerceIn(1, 240)
-        Prefs.penaltyMultiplierPercent = multiplier.coerceIn(101, 500)
-        Prefs.basePenaltyMinutes = basePenalty.coerceIn(1, 240)
-        Prefs.maxPenaltyMinutes = maxPenalty.coerceAtLeast(Prefs.basePenaltyMinutes).coerceIn(1, 1440)
-        Prefs.dailyResetHour = resetHour.coerceIn(0, 23)
-
-        Toast.makeText(this, "Ajustes guardados.", Toast.LENGTH_SHORT).show()
+        val (bank, cap, probability, hour) = values.requireNoNulls()
+        RestrictionManager.updateSettings(
+            GameSettings(
+                dailyBankMinutes = bank.coerceIn(1, 720),
+                dailyEarnCapMinutes = cap.coerceIn(0, 240),
+                winProbabilityPercent = probability.coerceIn(1, 95),
+                dailyResetHour = hour.coerceIn(0, 23)
+            )
+        )
+        Toast.makeText(this, "Guardado. Se aplica mañana.", Toast.LENGTH_SHORT).show()
         finish()
     }
 }

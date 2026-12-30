@@ -73,4 +73,14 @@ class BlackjackGameTest {
 
         assertEquals(21, game.handValue(game.playerHand))
     }
+
+    @Test
+    fun `second dealer card stays hidden until the hand ends`() {
+        val game = game(10, 9, 6, 8)
+
+        assertEquals(listOf(9), game.visibleDealerHand.map { it.rank })
+        game.stand()
+
+        assertEquals(game.dealerHand, game.visibleDealerHand)
+    }
 }

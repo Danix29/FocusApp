@@ -29,6 +29,10 @@ class BlackjackGame(
     val playerHand = mutableListOf<Card>()
     val dealerHand = mutableListOf<Card>()
 
+    /** What the player may see: the second dealer card is face down until the end. */
+    val visibleDealerHand: List<Card>
+        get() = if (finished) dealerHand else dealerHand.take(1)
+
     var finished = false
         private set
     var playerWon = false

@@ -5,65 +5,63 @@ import android.content.SharedPreferences
 
 object Prefs : RestrictionStore {
     private const val FILE = "focuslock_prefs"
+    private const val ACTIVE = ""
+    private const val PENDING = "pending_"
     private lateinit var prefs: SharedPreferences
 
     fun init(context: Context) {
         prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     }
 
-    override var winProbabilityPercent: Int
-        get() = prefs.getInt("win_probability_percent", 45)
-        set(value) = prefs.edit().putInt("win_probability_percent", value).apply()
+    override var settings: GameSettings
+        get() = readSettings(ACTIVE)
+        set(value) = prefs.edit().apply { putSettings(ACTIVE, value) }.apply()
 
-    override var freeWindowMinutes: Int
-        get() = prefs.getInt("free_window_minutes", 10)
-        set(value) = prefs.edit().putInt("free_window_minutes", value).apply()
+    override var pendingSettings: GameSettings?
+        get() = if (prefs.contains(PENDING + "daily_bank_minutes")) readSettings(PENDING) else null
+        set(value) {
+            val editor = prefs.edit()
+            if (value == null) {
+                SETTING_KEYS.forEach { editor.remove(PENDING + it) }
+            } else {
+                editor.putSettings(PENDING, value)
+            }
+            editor.apply()
+        }
 
-    override var penaltyMultiplierPercent: Int
-        get() = prefs.getInt("penalty_multiplier_percent", 180)
-        set(value) = prefs.edit().putInt("penalty_multiplier_percent", value).apply()
+    override var balanceMillis: Long
+        get() = prefs.getLong("balance_millis", 0L)
+        set(value) = prefs.edit().putLong("balance_millis", value).apply()
 
-    override var basePenaltyMinutes: Int
-        get() = prefs.getInt("base_penalty_minutes", 5)
-        set(value) = prefs.edit().putInt("base_penalty_minutes", value).apply()
+    override var earnedTodayMinutes: Int
+        get() = prefs.getInt("earned_today_minutes", 0)
+        set(value) = prefs.edit().putInt("earned_today_minutes", value).apply()
 
-    override var maxPenaltyMinutes: Int
-        get() = prefs.getInt("max_penalty_minutes", 120)
-        set(value) = prefs.edit().putInt("max_penalty_minutes", value).apply()
-
-    override var dailyResetHour: Int
-        get() = prefs.getInt("daily_reset_hour", 4)
-        set(value) = prefs.edit().putInt("daily_reset_hour", value).apply()
-
-    override var currentPenaltyMinutes: Int
-        get() = prefs.getInt("current_penalty_minutes", -1).let { if (it < 0) basePenaltyMinutes else it }
-        set(value) = prefs.edit().putInt("current_penalty_minutes", value).apply()
-
-    override var freeWindowEndsAt: Long
-        get() = prefs.getLong("free_window_ends_at", 0L)
-        set(value) = prefs.edit().putLong("free_window_ends_at", value).apply()
-
-    override var retryAvailableAt: Long
-        get() = prefs.getLong("retry_available_at", 0L)
-        set(value) = prefs.edit().putLong("retry_available_at", value).apply()
-
-    override var lastResetEpochDay: Long
-        get() = prefs.getLong("last_reset_epoch_day", -1L)
-        set(value) = prefs.edit().putLong("last_reset_epoch_day", value).apply()
-
-    override var lossStreak: Int
-        get() = prefs.getInt("loss_streak", 0)
-        set(value) = prefs.edit().putInt("loss_streak", value).apply()
+    override var lastResetDay: Int
+        get() = prefs.getInt("last_reset_day", 0)
+        set(value) = prefs.edit().putInt("last_reset_day", value).apply()
 
     override var blockedApps: Set<String>
         get() = prefs.getStringSet("blocked_apps", emptySet()) ?: emptySet()
         set(value) = prefs.edit().putStringSet("blocked_apps", value).apply()
 
-    override var pendingGame: String?
-        get() = prefs.getString("pending_game", null)
-        set(value) = prefs.edit().putString("pending_game", value).apply()
+    private val SETTING_KEYS =
+        listOf("daily_bank_minutes", "daily_earn_cap_minutes", "win_probability_percent", "daily_reset_hour")
 
-    var onboardingDone: Boolean
-        get() = prefs.getBoolean("onboarding_done", false)
-        set(value) = prefs.edit().putBoolean("onboarding_done", value).apply()
+    private fun readSettings(prefix: String): GameSettings {
+        val default = GameSettings()
+        return GameSettings(
+            prefs.getInt(prefix + SETTING_KEYS[0], default.dailyBankMinutes),
+            prefs.getInt(prefix + SETTING_KEYS[1], default.dailyEarnCapMinutes),
+            prefs.getInt(prefix + SETTING_KEYS[2], default.winProbabilityPercent),
+            prefs.getInt(prefix + SETTING_KEYS[3], default.dailyResetHour)
+        )
+    }
+
+    private fun SharedPreferences.Editor.putSettings(prefix: String, value: GameSettings) {
+        putInt(prefix + SETTING_KEYS[0], value.dailyBankMinutes)
+        putInt(prefix + SETTING_KEYS[1], value.dailyEarnCapMinutes)
+        putInt(prefix + SETTING_KEYS[2], value.winProbabilityPercent)
+        putInt(prefix + SETTING_KEYS[3], value.dailyResetHour)
+    }
 }

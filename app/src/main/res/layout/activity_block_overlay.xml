@@ -2,92 +2,64 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@color/background"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp">
-
         <TextView
             android:id="@+id/tvBlockedApp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
             android:textColor="@color/textSecondary"
-            android:textSize="14sp"
-            tools:text="Has abierto: Instagram"
-            xmlns:tools="http://schemas.android.com/tools" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Acceso bloqueado"
-            android:textColor="@color/danger"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvPenaltyInfo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textColor="@color/textPrimary"
             android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tvCooldownInfo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/warning"
-            android:textSize="16sp"
-            android:visibility="gone" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Vence a la máquina para ganar tiempo libre. Las probabilidades favorecen ligeramente a la casa."
-            android:textColor="@color/textSecondary"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnBlackjack"
-            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Sin tiempo"
+            android:textColor="@color/danger"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvInfo"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Jugar Blackjack" />
-
+            android:gravity="center"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
         <Button
-            android:id="@+id/btnCoinFlip"
+            android:id="@+id/btnChallenge"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Jugar Cara o Cruz" />
-
-        <Button
-            android:id="@+id/btnDice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Jugar Alto o Bajo" />
-
+            android:layout_marginTop="32dp"
+            android:minHeight="56dp"
+            android:textSize="16sp" />
         <Button
             android:id="@+id/btnEmergency"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/danger"
-            android:text="Acceso de emergencia" />
-
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:text="Acceso de emergencia"
+            android:textSize="16sp"
+            android:backgroundTint="@color/danger" />
         <Button
             android:id="@+id/btnGoHome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Dejarlo e ir al inicio" />
+            android:minHeight="56dp"
+            android:text="Dejarlo e ir al inicio"
+            android:textSize="16sp" />
 
     </LinearLayout>
 </ScrollView>

@@ -1,11 +1,13 @@
 package com.focuslock.app.service
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.view.accessibility.AccessibilityEvent
 import com.focuslock.app.ui.BlockOverlayActivity
 
@@ -18,7 +20,8 @@ class AppBlockerService : AccessibilityService() {
     private val recheck = Runnable { apply(monitor.onRecheck()) }
     private val monitor = BlockMonitor(
         isActivity = ::isActivity,
-        isExempt = { SafeApps.alwaysSafePackages(this).contains(it) }
+        isExempt = { SafeApps.alwaysSafePackages(this).contains(it) },
+        isScreenInUse = ::isScreenInUse
     )
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -55,6 +58,10 @@ class AppBlockerService : AccessibilityService() {
         intent.putExtra(BlockOverlayActivity.EXTRA_BLOCKED_PACKAGE, packageName)
         startActivity(intent)
     }
+
+    private fun isScreenInUse(): Boolean =
+        getSystemService(PowerManager::class.java).isInteractive &&
+            !getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
     private fun isActivity(packageName: String, className: String): Boolean = try {
         packageManager.getActivityInfo(ComponentName(packageName, className), 0)

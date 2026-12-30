@@ -11,6 +11,8 @@ import android.view.View
 import android.view.accessibility.AccessibilityManager
 import androidx.appcompat.app.AppCompatActivity
 import com.focuslock.app.databinding.ActivityMainBinding
+import com.focuslock.app.games.CoinFlipGame
+import com.focuslock.app.games.DiceGame
 import com.focuslock.app.restrict.RestrictionManager
 import com.focuslock.app.service.AppBlockerService
 import com.focuslock.app.update.Updater
@@ -35,6 +37,14 @@ class MainActivity : AppCompatActivity() {
         binding.btnEnableAccessibility.setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
+        binding.btnBlackjack.setOnClickListener {
+            startActivity(Intent(this, BlackjackActivity::class.java))
+        }
+        binding.btnCoinFlip.setOnClickListener { openQuickGame(CoinFlipGame.id) }
+        binding.btnDice.setOnClickListener { openQuickGame(DiceGame.id) }
+        binding.btnChallenge.setOnClickListener {
+            startActivity(Intent(this, ChallengeActivity::class.java))
+        }
         binding.btnSelectApps.setOnClickListener {
             startActivity(Intent(this, AppSelectionActivity::class.java))
         }
@@ -53,9 +63,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun openQuickGame(id: String) {
+        startActivity(
+            Intent(this, SimpleGameActivity::class.java).putExtra(SimpleGameActivity.EXTRA_GAME_ID, id)
+        )
+    }
+
     override fun onResume() {
         super.onResume()
-        RestrictionManager.settleAbandonedRound()
         handler.post(tick)
         val appContext = applicationContext
         thread(name = "update-check") { Updater.fetch(appContext) }
@@ -92,25 +107,23 @@ class MainActivity : AppCompatActivity() {
         renderUpdate()
         binding.cardPermission.visibility = if (isAccessibilityServiceEnabled()) View.GONE else View.VISIBLE
 
-        if (RestrictionManager.isFree()) {
-            binding.tvStateValue.text = "LIBRE"
-            binding.tvStateValue.setTextColor(getColor(com.focuslock.app.R.color.success))
-            val remainingSec = RestrictionManager.freeMillisRemaining() / 1000
-            binding.tvStateDetail.text =
-                "Tiempo libre restante: %d:%02d".format(remainingSec / 60, remainingSec % 60)
+        val balance = RestrictionManager.balanceMillis()
+        binding.tvStateValue.text = formatTime(balance)
+        binding.tvStateValue.setTextColor(
+            getColor(if (balance > 0) com.focuslock.app.R.color.success else com.focuslock.app.R.color.danger)
+        )
+        binding.tvStateDetail.text = if (balance > 0) {
+            "Solo se gasta mientras usas las apps bloqueadas."
         } else {
-            binding.tvStateValue.text = "BLOQUEO ACTIVO"
-            binding.tvStateValue.setTextColor(getColor(com.focuslock.app.R.color.danger))
-            val penalty = RestrictionManager.currentPenaltyMinutes()
-            binding.tvStateDetail.text = if (RestrictionManager.canPlayNow()) {
-                "Penalización actual: $penalty min. Abre una app bloqueada para intentar ganar tiempo libre."
-            } else {
-                val remainingSec = RestrictionManager.retryMillisRemaining() / 1000
-                "Penalización actual: $penalty min. Podrás reintentar en %d:%02d".format(
-                    remainingSec / 60, remainingSec % 60
-                )
-            }
+            "Sin saldo: las apps bloqueadas no se abrirán hasta mañana."
         }
+        val canBet = RestrictionManager.balanceMinutes() >= 1
+        binding.btnBlackjack.isEnabled = canBet
+        binding.btnCoinFlip.isEnabled = canBet
+        binding.btnDice.isEnabled = canBet
+        val remaining = RestrictionManager.earnRemainingMinutes()
+        binding.btnChallenge.isEnabled = remaining > 0
+        binding.btnChallenge.text = "🧠  Ganar minutos (quedan $remaining)"
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {

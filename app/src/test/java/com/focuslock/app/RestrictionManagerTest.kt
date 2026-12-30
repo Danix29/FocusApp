@@ -1,5 +1,6 @@
 package com.focuslock.app
 
+import com.focuslock.app.data.GameSettings
 import com.focuslock.app.restrict.RestrictionManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -12,63 +13,89 @@ class RestrictionManagerTest {
     private val store = harness.store
 
     @Test
-    fun `blocked app stays blocked until a game is won`() {
-        store.blockedApps = setOf("app.social")
-
-        assertTrue(RestrictionManager.isAppBlocked("app.social"))
-        assertFalse(RestrictionManager.isAppBlocked("app.other"))
-
-        RestrictionManager.recordWin("dice")
-        assertFalse(RestrictionManager.isAppBlocked("app.social"))
+    fun `first run grants the daily bank`() {
+        assertEquals(minutes(30), RestrictionManager.balanceMillis())
     }
 
     @Test
-    fun `free window expires after the configured minutes`() {
-        store.blockedApps = setOf("app.social")
-        RestrictionManager.recordWin("dice")
+    fun `selected app is blocked only with an empty balance`() {
+        store.blockedApps = setOf("social")
 
-        harness.advanceMinutes(9)
-        assertFalse(RestrictionManager.isAppBlocked("app.social"))
-        harness.advanceMinutes(1)
-        assertTrue(RestrictionManager.isAppBlocked("app.social"))
+        assertFalse(RestrictionManager.isAppBlocked("social"))
+        RestrictionManager.spend(minutes(31))
+
+        assertTrue(RestrictionManager.isAppBlocked("social"))
+        assertFalse(RestrictionManager.isAppBlocked("notes"))
+        assertEquals(0L, RestrictionManager.balanceMillis())
     }
 
     @Test
-    fun `loss multiplies the penalty and starts a cooldown`() {
-        RestrictionManager.recordLoss("dice")
+    fun `stake is taken when the bet is placed`() {
+        assertTrue(RestrictionManager.placeBet(5))
 
-        assertEquals(9, store.currentPenaltyMinutes)
-        assertFalse(RestrictionManager.canPlayNow())
-        harness.advanceMinutes(9)
-        assertTrue(RestrictionManager.canPlayNow())
-        assertEquals(listOf(Session("dice", false, 5, 9)), harness.log.sessions)
+        assertEquals(minutes(25), RestrictionManager.balanceMillis())
     }
 
     @Test
-    fun `penalty always grows by at least one minute`() {
-        store.penaltyMultiplierPercent = 101
-
-        RestrictionManager.recordLoss("dice")
-
-        assertEquals(6, store.currentPenaltyMinutes)
+    fun `cannot bet more than the balance or nothing`() {
+        assertFalse(RestrictionManager.placeBet(31))
+        assertFalse(RestrictionManager.placeBet(0))
+        assertFalse(RestrictionManager.placeBet(-5))
+        assertEquals(minutes(30), RestrictionManager.balanceMillis())
     }
 
     @Test
-    fun `penalty never exceeds the maximum`() {
-        store.maxPenaltyMinutes = 7
+    fun `win returns twice the stake and loss keeps it`() {
+        RestrictionManager.placeBet(5)
+        RestrictionManager.settleBet("dice", 5, won = true)
+        RestrictionManager.placeBet(10)
+        RestrictionManager.settleBet("dice", 10, won = false)
 
-        RestrictionManager.recordLoss("dice")
-
-        assertEquals(7, store.currentPenaltyMinutes)
+        assertEquals(minutes(25), RestrictionManager.balanceMillis())
+        assertEquals(listOf(Session("dice", true, 5, 35), Session("dice", false, 10, 25)), harness.log.sessions)
     }
 
     @Test
-    fun `daily reset restores the base penalty after the reset hour`() {
-        RestrictionManager.recordLoss("dice")
+    fun `challenge rewards stop at the daily cap`() {
+        store.settings = GameSettings(dailyEarnCapMinutes = 5)
+
+        assertEquals(3, RestrictionManager.earn(3))
+        assertEquals(2, RestrictionManager.earn(3))
+        assertEquals(0, RestrictionManager.earn(3))
+        assertEquals(minutes(35), RestrictionManager.balanceMillis())
+    }
+
+    @Test
+    fun `bank and cap refill at the reset hour without carry over`() {
+        RestrictionManager.earn(3)
+        RestrictionManager.spend(minutes(20))
 
         harness.now = harness.at(day = 11, hour = 3)
-        assertEquals(9, RestrictionManager.currentPenaltyMinutes())
+        assertEquals(minutes(13), RestrictionManager.balanceMillis())
         harness.now = harness.at(day = 11, hour = 4)
-        assertEquals(5, RestrictionManager.currentPenaltyMinutes())
+        assertEquals(minutes(30), RestrictionManager.balanceMillis())
+        assertEquals(15, RestrictionManager.earnRemainingMinutes())
+    }
+
+    @Test
+    fun `moving the clock back does not refill`() {
+        RestrictionManager.spend(minutes(20))
+
+        harness.now = harness.at(day = 9, hour = 12)
+
+        assertEquals(minutes(10), RestrictionManager.balanceMillis())
+    }
+
+    @Test
+    fun `new settings apply from the next reset`() {
+        RestrictionManager.balanceMillis()
+
+        RestrictionManager.updateSettings(GameSettings(dailyBankMinutes = 90))
+
+        assertEquals(30, RestrictionManager.settings().dailyBankMinutes)
+        assertEquals(minutes(30), RestrictionManager.balanceMillis())
+        harness.now = harness.at(day = 11, hour = 12)
+        assertEquals(minutes(90), RestrictionManager.balanceMillis())
+        assertEquals(90, RestrictionManager.settings().dailyBankMinutes)
     }
 }

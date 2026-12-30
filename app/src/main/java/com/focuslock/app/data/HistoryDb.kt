@@ -8,8 +8,8 @@ import android.database.sqlite.SQLiteOpenHelper
 data class GameSessionRecord(
     val gameType: String,
     val won: Boolean,
-    val penaltyBeforeMin: Int,
-    val penaltyAfterMin: Int,
+    val betMin: Int,
+    val balanceAfterMin: Int,
     val timestamp: Long
 )
 
@@ -20,7 +20,7 @@ data class EventRecord(
 )
 
 class HistoryDb(context: Context) :
-    SQLiteOpenHelper(context.applicationContext, "focuslock_history.db", null, 1), SessionLog {
+    SQLiteOpenHelper(context.applicationContext, "focuslock_history.db", null, 2), SessionLog {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -29,8 +29,8 @@ class HistoryDb(context: Context) :
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 game_type TEXT NOT NULL,
                 won INTEGER NOT NULL,
-                penalty_before INTEGER NOT NULL,
-                penalty_after INTEGER NOT NULL,
+                bet INTEGER NOT NULL,
+                balance_after INTEGER NOT NULL,
                 timestamp INTEGER NOT NULL
             )
             """.trimIndent()
@@ -53,12 +53,12 @@ class HistoryDb(context: Context) :
         onCreate(db)
     }
 
-    override fun insertGameSession(gameType: String, won: Boolean, penaltyBeforeMin: Int, penaltyAfterMin: Int) {
+    override fun insertGameSession(gameType: String, won: Boolean, betMin: Int, balanceAfterMin: Int) {
         val values = ContentValues().apply {
             put("game_type", gameType)
             put("won", if (won) 1 else 0)
-            put("penalty_before", penaltyBeforeMin)
-            put("penalty_after", penaltyAfterMin)
+            put("bet", betMin)
+            put("balance_after", balanceAfterMin)
             put("timestamp", System.currentTimeMillis())
         }
         writableDatabase.insert("game_sessions", null, values)
@@ -84,8 +84,8 @@ class HistoryDb(context: Context) :
                     GameSessionRecord(
                         gameType = it.getString(it.getColumnIndexOrThrow("game_type")),
                         won = it.getInt(it.getColumnIndexOrThrow("won")) == 1,
-                        penaltyBeforeMin = it.getInt(it.getColumnIndexOrThrow("penalty_before")),
-                        penaltyAfterMin = it.getInt(it.getColumnIndexOrThrow("penalty_after")),
+                        betMin = it.getInt(it.getColumnIndexOrThrow("bet")),
+                        balanceAfterMin = it.getInt(it.getColumnIndexOrThrow("balance_after")),
                         timestamp = it.getLong(it.getColumnIndexOrThrow("timestamp"))
                     )
                 )
@@ -114,7 +114,7 @@ class HistoryDb(context: Context) :
     }
 
     fun winLossCount(): Pair<Int, Int> {
-        val cursor = readableDatabase.rawQuery("SELECT won, COUNT(*) FROM game_sessions GROUP BY won", null)
+        val cursor = readableDatabase.rawQuery("SELECT won, COUNT(*) FROM game_sessions WHERE bet > 0 GROUP BY won", null)
         var wins = 0
         var losses = 0
         cursor.use {

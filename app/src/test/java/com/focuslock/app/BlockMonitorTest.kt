@@ -10,9 +10,11 @@ import org.junit.Test
 class BlockMonitorTest {
 
     private val harness = Harness()
+    private var screenInUse = true
     private val monitor = BlockMonitor(
         isActivity = { _, className -> className.endsWith("Activity") },
-        isExempt = { it == "phone" }
+        isExempt = { it == "phone" },
+        isScreenInUse = { screenInUse }
     )
 
     @Before
@@ -23,64 +25,71 @@ class BlockMonitorTest {
     private fun open(packageName: String, className: String = "MainActivity") =
         monitor.onWindowChanged(packageName, className)
 
+    private fun balance() = RestrictionManager.balanceMillis()
+
+    private fun tickAfter(seconds: Int): Decision {
+        harness.advanceSeconds(seconds)
+        return monitor.onRecheck()
+    }
+
     @Test
-    fun `blocks a selected app without free time`() {
+    fun `blocks a selected app with an empty balance`() {
+        RestrictionManager.spend(minutes(30))
+
         assertEquals(Decision.Block("social"), open("social"))
     }
 
     @Test
-    fun `ignores apps that are not selected or are exempt`() {
-        assertEquals(Decision.Idle, open("notes"))
-        assertEquals(Decision.Idle, open("phone"))
+    fun `time is spent only inside selected apps`() {
+        open("social")
+        tickAfter(5)
+        harness.advanceSeconds(3)
+        open("notes")
+        harness.advanceSeconds(600)
+        open("phone")
+        tickAfter(5)
+
+        assertEquals(minutes(30) - 8_000, balance())
     }
 
     @Test
-    fun `schedules a recheck while the free window is open`() {
-        RestrictionManager.recordWin("dice")
+    fun `blocks the app in front when the balance runs out`() {
+        RestrictionManager.spend(minutes(30) - 2_000)
 
-        assertEquals(Decision.RecheckIn(5_000), open("social"))
-        harness.now += 10 * 60_000L - 2_000
-        assertEquals(Decision.RecheckIn(2_000), monitor.onRecheck())
+        assertEquals(Decision.RecheckIn(2_000), open("social"))
+
+        assertEquals(Decision.Block("social"), tickAfter(2))
     }
 
     @Test
-    fun `blocks the app still in front when the free window expires`() {
-        RestrictionManager.recordWin("dice")
+    fun `screen off is not charged`() {
+        open("social")
+        screenInUse = false
+        tickAfter(5)
+        screenInUse = true
+        tickAfter(600)
+
+        assertEquals(minutes(30), balance())
+    }
+
+    @Test
+    fun `a stalled recheck cannot drain the balance`() {
         open("social")
 
-        harness.advanceMinutes(10)
+        tickAfter(600)
 
-        assertEquals(Decision.Block("social"), monitor.onRecheck())
+        assertEquals(minutes(30) - 10_000, balance())
     }
 
     @Test
-    fun `keyboard or shade windows do not replace the app in front`() {
-        RestrictionManager.recordWin("dice")
+    fun `keyboard windows do not stop the clock`() {
         open("social")
+        harness.advanceSeconds(2)
 
         assertEquals(Decision.Unchanged, open("keyboard", "SoftInputWindow"))
-        harness.advanceMinutes(10)
+        tickAfter(3)
 
-        assertEquals(Decision.Block("social"), monitor.onRecheck())
-    }
-
-    @Test
-    fun `does not block after the user has left the app`() {
-        RestrictionManager.recordWin("dice")
-        open("social")
-        open("launcher")
-
-        harness.advanceMinutes(10)
-
-        assertEquals(Decision.Idle, monitor.onRecheck())
-    }
-
-    @Test
-    fun `a selected app is tracked even from a non activity window`() {
-        RestrictionManager.recordWin("dice")
-        open("launcher")
-
-        assertEquals(Decision.RecheckIn(5_000), open("social", "FrameLayout"))
+        assertEquals(minutes(30) - 5_000, balance())
     }
 
     @Test

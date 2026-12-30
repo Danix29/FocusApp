@@ -26,7 +26,7 @@ abstract class CasinoActivity : AppCompatActivity() {
             } else {
                 AlertDialog.Builder(this)
                     .setTitle("¿Dejar la mano?")
-                    .setMessage("Perderás los $stake min apostados.")
+                    .setMessage("Perderás tu apuesta de $stake min.")
                     .setPositiveButton("Dejarla") { _, _ -> finish() }
                     .setNegativeButton("Seguir jugando", null)
                     .show()

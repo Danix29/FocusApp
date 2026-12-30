@@ -51,6 +51,7 @@ object RestrictionManager {
 
     fun recordWin(gameType: String) {
         maybeDailyReset()
+        store.pendingGame = null
         val before = store.currentPenaltyMinutes
         store.freeWindowEndsAt = clock() + store.freeWindowMinutes * 60_000L
         store.currentPenaltyMinutes = store.basePenaltyMinutes
@@ -61,6 +62,7 @@ object RestrictionManager {
 
     fun recordLoss(gameType: String) {
         maybeDailyReset()
+        store.pendingGame = null
         val before = store.currentPenaltyMinutes
         val multiplier = store.penaltyMultiplierPercent / 100f
         val next = (before * multiplier).toInt()
@@ -70,6 +72,16 @@ object RestrictionManager {
         store.retryAvailableAt = clock() + next * 60_000L
         store.lossStreak += 1
         log.insertGameSession(gameType, false, before, next)
+    }
+
+    /** Marks a hand as dealt; leaving it unfinished is settled as a loss. */
+    fun startRound(gameType: String) {
+        settleAbandonedRound()
+        store.pendingGame = gameType
+    }
+
+    fun settleAbandonedRound() {
+        store.pendingGame?.let(::recordLoss)
     }
 
     fun maybeDailyReset() {

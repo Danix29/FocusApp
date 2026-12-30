@@ -14,6 +14,8 @@ interface RestrictionStore {
     var lastResetEpochDay: Long
     var lossStreak: Int
     var blockedApps: Set<String>
+    /** Game type of a dealt hand whose result is not recorded yet. */
+    var pendingGame: String?
 }
 
 interface SessionLog {

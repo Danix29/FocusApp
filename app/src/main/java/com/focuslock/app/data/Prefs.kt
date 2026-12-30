@@ -59,6 +59,10 @@ object Prefs : RestrictionStore {
         get() = prefs.getStringSet("blocked_apps", emptySet()) ?: emptySet()
         set(value) = prefs.edit().putStringSet("blocked_apps", value).apply()
 
+    override var pendingGame: String?
+        get() = prefs.getString("pending_game", null)
+        set(value) = prefs.edit().putString("pending_game", value).apply()
+
     var onboardingDone: Boolean
         get() = prefs.getBoolean("onboarding_done", false)
         set(value) = prefs.edit().putBoolean("onboarding_done", value).apply()

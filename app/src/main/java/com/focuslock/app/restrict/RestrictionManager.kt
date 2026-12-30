@@ -26,8 +26,10 @@ object RestrictionManager {
         return clock() < store.freeWindowEndsAt
     }
 
+    fun isSelected(packageName: String): Boolean = store.blockedApps.contains(packageName)
+
     fun isAppBlocked(packageName: String): Boolean {
-        if (!store.blockedApps.contains(packageName)) return false
+        if (!isSelected(packageName)) return false
         return !isFree()
     }
 

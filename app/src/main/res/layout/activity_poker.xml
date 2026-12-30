@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="34sp"
             android:text="Póker"
             android:fontFamily="serif"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <LinearLayout
             android:id="@+id/cardsHand"
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="22sp"
             android:fontFamily="serif"
             android:textStyle="bold"
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="16sp" />
         <include
             android:id="@+id/bet"
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="15sp" />
         <Button
             android:id="@+id/btnSound"

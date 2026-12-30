@@ -65,7 +65,11 @@ class RouletteActivity : BettingActivity() {
     }
 
     private fun spin(stake: Int) {
-        val bet = currentBet() ?: return
+        val bet = currentBet()
+        if (bet == null) {
+            binding.tvResult.text = "Antes de girar, elige una apuesta o un número del 0 al 36."
+            return
+        }
         val spin = playRoulette(stake, bet) ?: return ready()
         audio.play(CasinoAudio.Effect.CHIP)
         binding.tvResult.text = ""

@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="34sp"
             android:text="Bacará"
             android:fontFamily="serif"
@@ -27,14 +27,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="16sp"
             android:text="Banca" />
         <LinearLayout
@@ -52,14 +52,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="16sp"
             android:text="Jugador" />
         <LinearLayout
@@ -77,7 +77,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <TextView
             android:id="@+id/tvResult"
@@ -85,7 +85,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="22sp"
             android:fontFamily="serif"
             android:textStyle="bold"
@@ -95,7 +95,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="17sp"
             android:text="¿Por quién apuestas?" />
         <LinearLayout

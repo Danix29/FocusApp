@@ -27,7 +27,7 @@ class PokerActivity : BettingActivity() {
             model.held.clear()
             render()
         }
-        binding.btnExit.setOnClickListener { finish() }
+        guardExit(binding.btnExit) { model.round?.takeIf { it.game.result == null }?.bet }
         render()
     }
 

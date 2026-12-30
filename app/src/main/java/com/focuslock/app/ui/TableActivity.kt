@@ -45,7 +45,7 @@ class TableActivity : CasinoActivity() {
 
         content = column()
         setContentView(page(content))
-        content.label("Mesa", 34f, R.color.gold, title = true)
+        content.label("Mesa", 34f, R.attr.flHighlight, title = true)
         table = column()
         content.addView(table)
         bindSoundToggle(content.action("", secondary = true) {})
@@ -66,7 +66,7 @@ class TableActivity : CasinoActivity() {
         Online.run({ it.tableState(account, tableId) }, onError = {
             if (!isDestroyed) {
                 table.removeAllViews()
-                table.label(Online.message(it), color = R.color.warning)
+                table.label(Online.message(it), color = R.attr.flWarning)
                 shown = null
             }
         }) { if (!isDestroyed) show(it) }
@@ -78,7 +78,7 @@ class TableActivity : CasinoActivity() {
         if (cardCount(state) > cardCount(shown)) audio.play(CasinoAudio.Effect.CARD)
         shown = state
         table.removeAllViews()
-        table.label("Apuesta: ${state.stake} min cada uno", color = R.color.feltText)
+        table.label("Apuesta: ${state.stake} min cada uno", color = R.attr.flTextMuted)
         state.players.forEach { showSeat(state, it) }
 
         when (state.status) {
@@ -90,7 +90,7 @@ class TableActivity : CasinoActivity() {
                 }
             }
             "playing" -> if (state.turn == account.id) {
-                table.label("Tu turno: tienes 30 segundos", 18f, R.color.gold)
+                table.label("Tu turno: tienes 30 segundos", 18f, R.attr.flHighlight)
                 table.actions(
                     "Pedir" to { send { it.tableAction(account, tableId, "hit") } },
                     "Plantarme" to { send { it.tableAction(account, tableId, "stand") } }
@@ -119,7 +119,7 @@ class TableActivity : CasinoActivity() {
             mine > 0 -> "Ganas $mine min"
             else -> "Gana $winners"
         }
-        table.label(text, 22f, R.color.gold, title = true)
+        table.label(text, 22f, R.attr.flHighlight, title = true)
         if (mine > 0) audio.play(CasinoAudio.Effect.WIN) else audio.play(CasinoAudio.Effect.LOSE)
         Online.sync(this)
     }
@@ -127,7 +127,7 @@ class TableActivity : CasinoActivity() {
     private fun showSeat(state: TableState, seat: Seat) {
         val name = if (seat.id == account.id) "Tú" else seat.nickname
         val total = seat.total?.takeIf { seat.cards.isNotEmpty() }?.let { if (it > 21) ": $it, se pasa" else ": $it" }.orEmpty()
-        table.label("$name$total", 18f, if (seat.id == state.turn) R.color.gold else R.color.textPrimary)
+        table.label("$name$total", 18f, if (seat.id == state.turn) R.attr.flHighlight else R.attr.flText)
         val row = LinearLayout(this).apply {
             isBaselineAligned = false
             gravity = android.view.Gravity.CENTER

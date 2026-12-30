@@ -59,7 +59,7 @@ class OnlineActivity : AppCompatActivity() {
 
     private fun build() {
         content.removeAllViews()
-        content.label("Amigos", 34f, R.color.gold, title = true)
+        content.label("Amigos", 34f, R.attr.flHighlight, title = true)
         lists = column()
         val account = store.account
         if (account == null) buildRegistration() else buildProfile(account)
@@ -70,7 +70,7 @@ class OnlineActivity : AppCompatActivity() {
         content.label("Elige un apodo para retar a tus amigos. Sin email ni contraseña.")
         content.label(
             "Al crearlo, el apodo, tus apuestas y sus resultados se guardan en el servidor de FocusLock.",
-            14f, R.color.textSecondary
+            14f, R.attr.flTextSoft
         )
         val nickname = field("Apodo", 20)
         content.action("Crear mi perfil") {
@@ -123,25 +123,25 @@ class OnlineActivity : AppCompatActivity() {
     private fun showOffline(error: OnlineException) {
         if (isDestroyed) return
         lists.removeAllViews()
-        lists.label(Online.message(error), color = R.color.warning)
+        lists.label(Online.message(error), color = R.attr.flWarning)
     }
 
     private fun show(snapshot: Snapshot) {
         val account = store.account ?: return
         lists.removeAllViews()
-        lists.label("Saldo: ${formatTime(RestrictionManager.balanceMillis())}", 18f, R.color.gold)
+        lists.label("Saldo: ${formatTime(RestrictionManager.balanceMillis())}", 18f, R.attr.flHighlight)
         lists.action("Abrir mesa de blackjack") {
             bet { client -> client.createTable(account, stake).also { openTable(it) } }
         }
         snapshot.tables.forEach { showTable(account, it) }
 
-        lists.label("Retos", 22f, R.color.gold, title = true)
-        if (snapshot.duels.isEmpty()) lists.label("Aún no hay retos.", color = R.color.textSecondary)
+        lists.label("Retos", 22f, R.attr.flHighlight, title = true)
+        if (snapshot.duels.isEmpty()) lists.label("Aún no hay retos.", color = R.attr.flTextSoft)
         snapshot.duels.forEach { showDuel(account, it) }
 
-        lists.label("Tus amigos", 22f, R.color.gold, title = true)
+        lists.label("Tus amigos", 22f, R.attr.flHighlight, title = true)
         if (snapshot.friends.isEmpty()) {
-            lists.label("Envía tu código o escribe el de un amigo.", color = R.color.textSecondary)
+            lists.label("Envía tu código o escribe el de un amigo.", color = R.attr.flTextSoft)
         }
         snapshot.friends.forEach { showFriend(account, it) }
     }
@@ -171,16 +171,17 @@ class OnlineActivity : AppCompatActivity() {
         }
         val title = "$game contra ${duel.rival}, ${duel.stake} min"
         if (duel.status != "pending") {
-            lists.label("$title\n${outcome(account, duel)}", 15f, R.color.feltText)
+            lists.label("$title\n${outcome(account, duel)}", 15f, R.attr.flTextMuted)
             return
         }
         lists.label(title)
         if (duel.mine) {
             // The challenger wins the coin flip on heads, so say so before anyone plays.
-            lists.label("Esperando respuesta", 14f, R.color.textSecondary)
+            if (duel.game == "coin") lists.label("Tú vas a cara", 14f, R.attr.flTextSoft)
+            lists.label("Esperando respuesta", 14f, R.attr.flTextSoft)
             lists.action("Cancelar reto", secondary = true) { request({ it.cancelDuel(account, duel.id) }) { refresh() } }
         } else {
-            if (duel.game == "coin") lists.label("Tú vas a cruz", 14f, R.color.textSecondary)
+            if (duel.game == "coin") lists.label("Tú vas a cruz", 14f, R.attr.flTextSoft)
             lists.actions(
                 "Aceptar" to { bet(duel.stake) { it.answerDuel(account, duel.id, true) } },
                 "Rechazar" to { request({ it.answerDuel(account, duel.id, false) }) { refresh() } }

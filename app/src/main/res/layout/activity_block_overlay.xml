@@ -10,58 +10,83 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="28dp">
+
+        <ImageView
+            android:id="@+id/ivApp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="40dp"
+            android:importantForAccessibility="no" />
+
         <TextView
             android:id="@+id/tvBlockedApp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="20dp"
+            android:fontFamily="serif"
             android:gravity="center"
-            android:textColor="@color/textSecondary"
-            android:textSize="16sp" />
+            android:textColor="?attr/flText"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:text="Sin tiempo"
-            android:textColor="@color/dangerText"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:fontFamily="serif" />
+            android:layout_marginTop="32dp"
+            android:text="Vuelve en"
+            android:textColor="?attr/flTextSoft"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvWait"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:textColor="?attr/flHighlight"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/tvInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
-            android:textSize="16sp" />
-        <Button
-            android:id="@+id/btnChallenge"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:minHeight="56dp"
-            android:textSize="16sp" />
-        <Button
-            android:id="@+id/btnEmergency"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="56dp"
-            android:text="Acceso de emergencia"
-            android:textSize="16sp"
-            android:backgroundTint="@color/danger"
-            android:textColor="@color/textPrimary" />
+            android:textColor="?attr/flTextSoft"
+            android:textSize="15sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="32dp" />
+
         <Button
             android:id="@+id/btnGoHome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:minHeight="60dp"
+            android:text="Cerrar y seguir a lo mío" />
+
+        <Button
+            android:id="@+id/btnChallenge"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnEmergency"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:minHeight="56dp"
-            android:text="Dejarlo e ir al inicio"
-            android:textSize="16sp" />
+            android:minHeight="48dp"
+            android:text="Llamar o mensaje urgente"
+            android:textAllCaps="false"
+            android:textColor="?attr/flDangerText" />
 
     </LinearLayout>
 </ScrollView>

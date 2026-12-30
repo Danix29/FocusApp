@@ -23,7 +23,10 @@ class BlockOverlayActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         val blockedPackage = intent.getStringExtra(EXTRA_BLOCKED_PACKAGE)
-        binding.tvBlockedApp.text = "Has abierto: ${appLabel(blockedPackage)}"
+        binding.tvBlockedApp.text = "${appLabel(blockedPackage)} está en pausa"
+        val icon = blockedPackage?.let { loadIcon(it) }
+        binding.ivApp.setImageDrawable(icon)
+        binding.ivApp.visibility = if (icon == null) View.GONE else View.VISIBLE
 
         binding.btnChallenge.setOnClickListener {
             startActivity(Intent(this, ChallengeActivity::class.java))
@@ -44,9 +47,10 @@ class BlockOverlayActivity : AppCompatActivity() {
 
         val hour = RestrictionManager.settings().dailyResetHour
         val remaining = RestrictionManager.earnRemainingMinutes()
-        binding.tvInfo.text = "Has gastado tu saldo. Se recarga a las %02d:00.".format(hour)
+        binding.tvWait.text = formatWait(millisUntilReset(RestrictionManager.now(), hour))
+        binding.tvInfo.text = "Tu saldo de hoy se ha gastado. Se recarga a las %02d:00.".format(hour)
         binding.btnChallenge.visibility = if (remaining > 0) View.VISIBLE else View.GONE
-        binding.btnChallenge.text = "Ganar minutos con un reto (hasta $remaining)"
+        binding.btnChallenge.text = "Resolver un reto y ganar hasta $remaining min"
     }
 
     private fun goHome() {
@@ -63,5 +67,11 @@ class BlockOverlayActivity : AppCompatActivity() {
         } catch (e: PackageManager.NameNotFoundException) {
             packageName
         }
+    }
+
+    private fun loadIcon(packageName: String) = try {
+        packageManager.getApplicationIcon(packageName)
+    } catch (e: PackageManager.NameNotFoundException) {
+        null
     }
 }

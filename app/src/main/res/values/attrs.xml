@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="flText" format="color" />
+    <attr name="flTextSoft" format="color" />
+    <attr name="flTextMuted" format="color" />
+    <attr name="flHighlight" format="color" />
+    <attr name="flBackgroundCenter" format="color" />
+    <attr name="flBackgroundEdge" format="color" />
+    <attr name="flPanel" format="color" />
+    <attr name="flWarning" format="color" />
+    <attr name="flDangerText" format="color" />
+</resources>

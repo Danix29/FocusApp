@@ -33,7 +33,7 @@ class BlackjackActivity : CasinoActivity() {
             binding.cardsPlayer.removeAllViews()
             render()
         }
-        binding.btnExit.setOnClickListener { finish() }
+        guardExit(binding.btnExit) { model.round?.takeUnless { it.game.finished }?.bet }
         render()
     }
 
@@ -83,7 +83,7 @@ class BlackjackActivity : CasinoActivity() {
         setControls(enabled = true, finished = game.finished)
         if (!game.finished) return
 
-        binding.tvBalance.text = "Apuesta: $bet min · Saldo: ${formatTime(RestrictionManager.balanceMillis())}"
+        binding.tvBalance.text = "Apuesta: $bet min. Saldo: ${formatTime(RestrictionManager.balanceMillis())}"
         binding.tvResult.text = game.resultText
         if (!model.announced) {
             model.announced = true

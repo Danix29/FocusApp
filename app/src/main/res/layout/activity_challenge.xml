@@ -17,7 +17,7 @@
             android:layout_marginTop="0dp"
             android:gravity="center"
             android:text="Reto de cálculo"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="28sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textSecondary"
+            android:textColor="?attr/flTextSoft"
             android:textSize="16sp" />
         <TextView
             android:id="@+id/tvQuestion"
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="40dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="40sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="18sp" />
         <Button
             android:id="@+id/btnAnswer"

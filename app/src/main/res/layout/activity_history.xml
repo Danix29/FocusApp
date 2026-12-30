@@ -14,7 +14,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Historial"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="22sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="16dp"
-            android:textColor="@color/textSecondary"
+            android:textColor="?attr/flTextSoft"
             android:textSize="16sp" />
 
         <LinearLayout

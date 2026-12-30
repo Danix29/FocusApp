@@ -28,12 +28,12 @@ fun Context.page(content: LinearLayout): ScrollView = ScrollView(this).apply {
     addView(content)
 }
 
-fun LinearLayout.label(value: String, size: Float = 16f, color: Int = R.color.textPrimary, title: Boolean = false): TextView =
+fun LinearLayout.label(value: String, size: Float = 16f, color: Int = R.attr.flText, title: Boolean = false): TextView =
     TextView(context).also {
         it.text = value
         it.textSize = size
         it.gravity = Gravity.CENTER
-        it.setTextColor(context.getColor(color))
+        it.setTextColor(context.themeColor(color))
         if (title) it.typeface = Typeface.create("serif", Typeface.BOLD)
         addView(it, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = context.dp(12) })
     }
@@ -48,8 +48,8 @@ fun LinearLayout.action(value: String, secondary: Boolean = false, onClick: () -
         it.textSize = 17f
         it.minHeight = context.dp(52)
         if (secondary) {
-            it.setTextColor(context.getColor(R.color.textPrimary))
-            it.strokeColor = ColorStateList.valueOf(context.getColor(R.color.primary))
+            it.setTextColor(context.themeColor(R.attr.flText))
+            it.strokeColor = ColorStateList.valueOf(context.themeColor(com.google.android.material.R.attr.colorPrimary))
         }
         it.setOnClickListener { onClick() }
         addView(it, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = context.dp(6) })

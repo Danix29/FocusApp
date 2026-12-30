@@ -42,7 +42,7 @@ class ChallengeActivity : AppCompatActivity() {
         val (a, b, c) = challenge.question
         binding.tvQuestion.text = "$a × $b + $c"
         binding.tvStatus.text = if (remaining > 0) {
-            "Racha ${challenge.solved}/${MathChallenge.TARGET} · quedan $remaining min por ganar hoy"
+            "Racha ${challenge.solved}/${MathChallenge.TARGET}, quedan $remaining min por ganar hoy"
         } else {
             "Ya has ganado el máximo de hoy"
         }

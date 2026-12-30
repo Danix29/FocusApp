@@ -1,10 +1,6 @@
 package com.focuslock.app.ui
 
 import android.os.Bundle
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.RelativeSizeSpan
-import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -113,15 +109,9 @@ class BlackjackActivity : CasinoActivity() {
             val delay = startMs + order * STEP_MS
             when (change) {
                 is CardChange.Deal -> {
-                    val view = cardView().also { show(it, cards[change.index]) }
+                    val view = cardView().also { it.showCard(cards[change.index]) }
                     row.addView(view)
-                    view.alpha = 0f
-                    view.translationX = 160 * density
-                    view.translationY = -120 * density
-                    view.rotation = 25f
-                    view.animate().alpha(1f).translationX(0f).translationY(0f).rotation(0f)
-                        .setStartDelay(delay).setDuration(DEAL_MS)
-                        .withStartAction { audio.play(CasinoAudio.Effect.CARD) }
+                    view.deal(delay) { audio.play(CasinoAudio.Effect.CARD) }
                 }
                 is CardChange.Flip -> {
                     val view = row.getChildAt(change.index) as TextView
@@ -129,7 +119,7 @@ class BlackjackActivity : CasinoActivity() {
                     view.tag = card?.display()
                     view.animate().rotationY(90f).setStartDelay(delay).setDuration(DEAL_MS / 2)
                         .withEndAction {
-                            show(view, card)
+                            view.showCard(card)
                             audio.play(CasinoAudio.Effect.CARD)
                             view.rotationY = -90f
                             view.animate().rotationY(0f).setStartDelay(0).setDuration(DEAL_MS / 2)
@@ -138,35 +128,6 @@ class BlackjackActivity : CasinoActivity() {
             }
         }
         return changes.size
-    }
-
-    private fun cardView(): TextView {
-        val density = resources.displayMetrics.density
-        return TextView(this).apply {
-            gravity = Gravity.CENTER
-            textSize = 28f
-            typeface = android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD)
-            elevation = 4 * density
-            layoutParams = LinearLayout.LayoutParams((72 * density).toInt(), (104 * density).toInt()).apply {
-                marginEnd = (8 * density).toInt()
-            }
-        }
-    }
-
-    private fun show(view: TextView, card: Card?) {
-        view.tag = card?.display()
-        view.setBackgroundResource(if (card == null) R.drawable.card_back else R.drawable.card_face)
-        view.contentDescription = card?.display() ?: "Carta boca abajo"
-        if (card == null) {
-            view.text = ""
-            return
-        }
-        val red = card.suit == "♥" || card.suit == "♦"
-        view.setTextColor(getColor(if (red) R.color.cardRed else R.color.cardBlack))
-        // U+FE0E keeps the suit as text so it takes the colour instead of an emoji.
-        val face = SpannableString("${card.label}\n${card.suit}\uFE0E")
-        face.setSpan(RelativeSizeSpan(1.3f), card.label.length + 1, face.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        view.text = face
     }
 
     private companion object {

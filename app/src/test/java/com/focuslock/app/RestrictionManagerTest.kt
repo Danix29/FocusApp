@@ -47,9 +47,9 @@ class RestrictionManagerTest {
     @Test
     fun `win returns twice the stake and loss keeps it`() {
         RestrictionManager.placeBet(5)
-        RestrictionManager.settleBet("dice", 5, won = true)
+        RestrictionManager.settleBet("dice", 5, multiplier = 2.0)
         RestrictionManager.placeBet(10)
-        RestrictionManager.settleBet("dice", 10, won = false)
+        RestrictionManager.settleBet("dice", 10, multiplier = 0.0)
 
         assertEquals(minutes(25), RestrictionManager.balanceMillis())
         assertEquals(listOf(Session("dice", true, 5, 35), Session("dice", false, 10, 25)), harness.log.sessions)

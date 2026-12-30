@@ -10,6 +10,7 @@ import java.util.Calendar
 object RestrictionManager {
 
     const val MINUTE_MS = 60_000L
+    private const val MAX_BANKS = 4
 
     private lateinit var log: SessionLog
     private lateinit var store: RestrictionStore
@@ -66,9 +67,16 @@ object RestrictionManager {
         return true
     }
 
-    fun settleBet(gameType: String, minutes: Int, won: Boolean) {
-        if (won) store.balanceMillis = balanceMillis() + 2 * minutes * MINUTE_MS
-        log.insertGameSession(gameType, won, minutes, balanceMinutes())
+    /** [multiplier] is what each staked minute returns: 0 loses, 1 is a push. */
+    fun settleBet(gameType: String, minutes: Int, multiplier: Double) {
+        if (multiplier > 0) {
+            val balance = balanceMillis()
+            // Jackpots must not undo the limit; a balance already above the cap is kept.
+            val cap = store.settings.dailyBankMinutes * MAX_BANKS * MINUTE_MS
+            val paid = balance + (minutes * multiplier * MINUTE_MS).toLong()
+            store.balanceMillis = paid.coerceAtMost(maxOf(cap, balance))
+        }
+        log.insertGameSession(gameType, multiplier > 1, minutes, balanceMinutes())
     }
 
     fun earnRemainingMinutes(): Int {

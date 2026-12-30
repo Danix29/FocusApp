@@ -62,6 +62,13 @@ El servicio de accesibilidad observa qué app está delante. Si está en tu list
 
 - **Blackjack:** pago 1:1, empates para la banca, el crupier pide en 17 blando y su segunda carta está boca abajo hasta el final. La apuesta se retira al repartir: salir a media mano la pierde.
 - **Cara o Cruz / Alto o Bajo:** probabilidad de acierto configurable.
+- **Ruleta europea:** un solo cero; pagos ×2, ×3 y ×36.
+- **Tragaperras:** tres rodillos, retorno teórico cercano al 95 %.
+- **Póker (Jacks or Better):** una mano, un descarte.
+- **Bacará:** punto banco; jugador ×2, banca ×1,95, empate ×9.
+- **Memoria:** completa las parejas en 10 turnos para ganar minutos.
+
+Las ganancias no suben el saldo por encima de cuatro veces el saldo diario.
 
 ## Requisitos
 

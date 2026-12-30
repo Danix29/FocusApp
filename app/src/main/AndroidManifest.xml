@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Self-update: download releases and install them over this app. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Android 11+ visibility: only apps with a launcher icon, not QUERY_ALL_PACKAGES. -->
     <queries>
         <intent>
@@ -44,6 +50,14 @@
         <activity android:name=".ui.BlackjackActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ui.SimpleGameActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ui.EmergencyActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <activity android:name=".ui.ShareActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <service
+            android:name=".update.UpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".update.InstallReceiver" android:exported="false" />
 
         <service
             android:name=".service.AppBlockerService"

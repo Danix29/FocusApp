@@ -2,6 +2,7 @@ package com.focuslock.app.ui
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -12,6 +13,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.focuslock.app.databinding.ActivityMainBinding
 import com.focuslock.app.restrict.RestrictionManager
 import com.focuslock.app.service.AppBlockerService
+import com.focuslock.app.update.Updater
+import kotlin.concurrent.thread
 
 class MainActivity : AppCompatActivity() {
 
@@ -38,6 +41,10 @@ class MainActivity : AppCompatActivity() {
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        binding.btnShare.setOnClickListener {
+            startActivity(Intent(this, ShareActivity::class.java))
+        }
+        binding.btnUpdate.setOnClickListener { onUpdateClicked() }
         binding.btnHistory.setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -50,6 +57,30 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         RestrictionManager.settleAbandonedRound()
         handler.post(tick)
+        val appContext = applicationContext
+        thread(name = "update-check") { Updater.fetch(appContext) }
+    }
+
+    private fun onUpdateClicked() {
+        if (packageManager.canRequestPackageInstalls()) {
+            val appContext = applicationContext
+            thread(name = "update-install") { Updater.install(appContext) }
+        } else {
+            startActivity(
+                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
+            )
+        }
+    }
+
+    private fun renderUpdate() {
+        val release = (Updater.status as? Updater.Status.Ready)?.release
+        binding.btnUpdate.visibility = if (release == null) View.GONE else View.VISIBLE
+        if (release == null) return
+        binding.btnUpdate.text = if (packageManager.canRequestPackageInstalls()) {
+            "Actualizar a ${release.versionName}"
+        } else {
+            "Permitir actualizaciones (${release.versionName} disponible)"
+        }
     }
 
     override fun onPause() {
@@ -58,6 +89,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render() {
+        renderUpdate()
         binding.cardPermission.visibility = if (isAccessibilityServiceEnabled()) View.GONE else View.VISIBLE
 
         if (RestrictionManager.isFree()) {

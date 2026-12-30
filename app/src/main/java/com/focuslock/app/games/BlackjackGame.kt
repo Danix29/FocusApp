@@ -20,7 +20,10 @@ data class Card(val rank: Int, val suit: String) {
  * los empates los gana la banca, el crupier pide en soft 17, y 6 mazos en baraja
  * continua impiden el conteo de cartas.
  */
-class BlackjackGame(private val random: Random = Random.Default) {
+class BlackjackGame(
+    random: Random = Random.Default,
+    private val newShoe: () -> List<Card> = { sixDecks().shuffled(random) }
+) {
 
     private val shoe = ArrayDeque<Card>()
     val playerHand = mutableListOf<Card>()
@@ -34,25 +37,12 @@ class BlackjackGame(private val random: Random = Random.Default) {
         private set
 
     init {
-        buildShoe()
+        shoe.addAll(newShoe())
         dealInitial()
     }
 
-    private fun buildShoe() {
-        shoe.clear()
-        val suits = listOf("♠", "♥", "♦", "♣")
-        repeat(6) {
-            for (suit in suits) {
-                for (rank in 1..13) {
-                    shoe.add(Card(rank, suit))
-                }
-            }
-        }
-        shoe.shuffle(random)
-    }
-
     private fun drawCard(): Card {
-        if (shoe.isEmpty()) buildShoe()
+        if (shoe.isEmpty()) shoe.addAll(newShoe())
         return shoe.removeFirst()
     }
 
@@ -132,3 +122,7 @@ class BlackjackGame(private val random: Random = Random.Default) {
         return Pair(total, acesAsEleven > 0)
     }
 }
+
+private fun sixDecks(): List<Card> = List(6) {
+    listOf("♠", "♥", "♦", "♣").flatMap { suit -> (1..13).map { rank -> Card(rank, suit) } }
+}.flatten()

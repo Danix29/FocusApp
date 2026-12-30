@@ -6,7 +6,7 @@
 
 ![Android](https://img.shields.io/badge/Android-Kotlin-3DDC84?style=for-the-badge&logo=android&logoColor=white&labelColor=0D0F16)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Nativo-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=0D0F16)
-![Privacy](https://img.shields.io/badge/Internet-0_Permisos-10B981?style=for-the-badge&labelColor=0D0F16)
+![Privacy](https://img.shields.io/badge/Sin-anuncios_ni_cuentas-10B981?style=for-the-badge&labelColor=0D0F16)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7F52FF?style=for-the-badge&labelColor=0D0F16)](LICENSE)
 
 <p>
@@ -21,7 +21,7 @@
 
 ---
 
-App Android nativa (**Kotlin**) que bloquea las apps que te distraen. Para volver a usarlas tienes que **ganarle a la casa en un reto cognitivo o Blackjack** — todo **100 % local**, sin anuncios, sin cuentas y sin permiso de `INTERNET`.
+App Android nativa (**Kotlin**) que bloquea las apps que te distraen. Para volver a usarlas tienes que **ganarle a la casa en un reto cognitivo o Blackjack** — todo **local**, sin anuncios ni cuentas. Internet solo se usa para buscar y descargar actualizaciones.
 
 ## 🔄 Flujo interno
 
@@ -83,21 +83,43 @@ El APK generado quedará en `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Instalar en un móvil
 
-1. Copia `app-debug.apk` al móvil e instálalo (permitiendo orígenes desconocidos si Android lo solicita).
+1. Descarga [`FocusLock.apk`](https://github.com/Danix29/FocusApp/releases/latest/download/FocusLock.apk) (o escanea el QR de **Compartir la app**) e instálalo.
 2. Abre **FocusLock** y activa el **Servicio de Accesibilidad** cuando te lo pida.
+
+## Actualizaciones
+
+La app busca versiones nuevas al abrirse y dos veces al día, verifica el SHA-256 de la descarga y la instala. La primera vez Android pide permitir que FocusLock instale apps.
+
+## Publicar una versión
+
+Una sola vez, crea la clave de firma:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup-signing.ps1
+```
+
+Después, cada etiqueta `vX.Y.Z` publica la versión:
+
+```bash
+git tag v1.1.0 && git push origin v1.1.0
+```
 
 ## Permisos y privacidad
 
-> [!NOTE]
-> FocusLock **no declara ningún permiso peligroso**: nada de `SYSTEM_ALERT_WINDOW`, `PACKAGE_USAGE_STATS`, `QUERY_ALL_PACKAGES`, `CALL_PHONE` ni `INTERNET`.
+| Permiso | Para qué |
+|---|---|
+| `BIND_ACCESSIBILITY_SERVICE` | Detectar la app abierta. No lee el contenido de la pantalla. Revocable desde Ajustes. |
+| `INTERNET` | Buscar y descargar actualizaciones desde GitHub Releases. |
+| `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Instalar la actualización de la propia app. |
+| `RECEIVE_BOOT_COMPLETED` | Mantener la búsqueda periódica tras reiniciar. |
 
-El único permiso involucrado es `BIND_ACCESSIBILITY_SERVICE`, protegido por el sistema y revocable en cualquier momento desde Ajustes. Todos los datos viven exclusivamente en el dispositivo (`SharedPreferences` + SQLite local).
+Los datos de uso (`SharedPreferences` + SQLite) no salen del dispositivo.
 
 ## Limitaciones conocidas
 
 - Es una herramienta de autodisciplina, no un control parental a prueba de manipulaciones: se puede desactivar desde Ajustes.
 - Existe un instante mínimo entre la apertura de la app bloqueada y la aparición del overlay.
-- El APK se firma con clave `debug` (pensado para instalación personal).
+- Las versiones publicadas se firman con la clave del autor; una compilación local (`debug`) no puede actualizarse sobre ellas.
 
 ## Licencia
 

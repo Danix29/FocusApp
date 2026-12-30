@@ -41,6 +41,7 @@ flowchart LR
 - **Apuestas:** juega 1, 5, 10 minutos o todo en Blackjack, Cara o Cruz o Alto o Bajo.
 - **Retos:** gana minutos extra resolviendo cálculo mental, con un tope diario.
 - **Apps seguras (`SafeApps`):** llamadas y herramientas críticas nunca se bloquean.
+- **Mesa de casino:** cartas, moneda y dado animados, con música y efectos propios (`scripts/generate_audio.py`) que se pueden silenciar.
 - **Historial local** en SQLite.
 
 ## Características

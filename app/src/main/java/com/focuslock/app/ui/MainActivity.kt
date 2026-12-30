@@ -110,7 +110,7 @@ class MainActivity : AppCompatActivity() {
         val balance = RestrictionManager.balanceMillis()
         binding.tvStateValue.text = formatTime(balance)
         binding.tvStateValue.setTextColor(
-            getColor(if (balance > 0) com.focuslock.app.R.color.success else com.focuslock.app.R.color.danger)
+            getColor(if (balance > 0) com.focuslock.app.R.color.gold else com.focuslock.app.R.color.dangerText)
         )
         binding.tvStateDetail.text = if (balance > 0) {
             "Solo se gasta mientras usas las apps bloqueadas."
@@ -123,7 +123,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnDice.isEnabled = canBet
         val remaining = RestrictionManager.earnRemainingMinutes()
         binding.btnChallenge.isEnabled = remaining > 0
-        binding.btnChallenge.text = "🧠  Ganar minutos (quedan $remaining)"
+        binding.btnChallenge.text = "🧠\nGanar hasta $remaining"
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {

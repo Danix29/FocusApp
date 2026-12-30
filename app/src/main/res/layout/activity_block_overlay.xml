@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/bg_felt"
     android:fillViewport="true">
 
     <LinearLayout
@@ -25,9 +25,10 @@
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="Sin tiempo"
-            android:textColor="@color/danger"
+            android:textColor="@color/dangerText"
             android:textSize="30sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="serif" />
         <TextView
             android:id="@+id/tvInfo"
             android:layout_width="wrap_content"
@@ -51,7 +52,8 @@
             android:minHeight="56dp"
             android:text="Acceso de emergencia"
             android:textSize="16sp"
-            android:backgroundTint="@color/danger" />
+            android:backgroundTint="@color/danger"
+            android:textColor="@color/textPrimary" />
         <Button
             android:id="@+id/btnGoHome"
             android:layout_width="match_parent"

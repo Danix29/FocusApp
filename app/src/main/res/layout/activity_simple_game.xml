@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/bg_felt"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,55 +10,78 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
         <TextView
             android:id="@+id/tvGameTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
-            android:gravity="center"
-            android:textColor="@color/textPrimary"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-        <TextView
-            android:id="@+id/tvBalance"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
             android:textColor="@color/gold"
+            android:textSize="34sp"
+            android:fontFamily="serif"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/textPrimary"
             android:textSize="18sp" />
+        <TextView
+            android:id="@+id/tvCoin"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/coin"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:textColor="@color/ink"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+        <com.focuslock.app.ui.DieView
+            android:id="@+id/die"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="40dp" />
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="22sp"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:minHeight="72dp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="¿Cuántos minutos apuestas? Si ganas, se doblan."
             android:textColor="@color/textPrimary"
-            android:textSize="16sp" />
+            android:textSize="17sp"
+            android:text="¿Cuántos minutos apuestas? Si ganas, se doblan." />
         <include
             android:id="@+id/bet"
             layout="@layout/view_bet"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" />
-        <TextView
-            android:id="@+id/tvResult"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="center"
-            android:textColor="@color/gold"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="16dp" />
         <Button
-            android:id="@+id/btnExit"
+            android:id="@+id/btnSound"
+            style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:minHeight="56dp"
-            android:text="Salir"
-            android:textSize="16sp" />
-
+            android:layout_marginTop="16dp" />
+        <Button
+            android:id="@+id/btnExit"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Salir" />
     </LinearLayout>
 </ScrollView>

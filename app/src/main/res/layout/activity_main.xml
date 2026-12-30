@@ -2,168 +2,174 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@drawable/bg_felt"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
-
+        android:padding="20dp">
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="FocusLock"
-            android:textColor="@color/textPrimary"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tienes un saldo de minutos para tus apps de distracción. Apuéstalo o gana más."
-            android:textColor="@color/textSecondary"
-            android:textSize="14sp" />
-
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="34sp"
+            android:text="FocusLock"
+            android:fontFamily="serif"
+            android:textStyle="bold" />
         <LinearLayout
             android:id="@+id/cardPermission"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@color/surface"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="16dp"
+            android:background="@drawable/bg_panel"
             android:visibility="gone">
-
-            <TextView
-                android:id="@+id/tvPermissionWarning"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="El servicio de accesibilidad no está activado. Sin él, FocusLock no puede bloquear apps."
-                android:textColor="@color/warning"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnEnableAccessibility"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Activar permiso" />
+        <TextView
+            android:id="@+id/tvPermissionWarning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/warning"
+            android:textSize="16sp"
+            android:text="El servicio de accesibilidad no está activado. Sin él, FocusLock no puede bloquear apps." />
+        <Button
+            android:id="@+id/btnEnableAccessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Activar permiso" />
         </LinearLayout>
-
         <LinearLayout
             android:id="@+id/cardState"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@color/surface"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tu saldo de hoy"
-                android:textColor="@color/textSecondary"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvStateValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/success"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                tools:text="LIBRE"
-                xmlns:tools="http://schemas.android.com/tools" />
-
-            <TextView
-                android:id="@+id/tvStateDetail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/textPrimary"
-                android:textSize="14sp" />
+            android:padding="16dp"
+            android:background="@drawable/bg_panel">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/textSecondary"
+            android:textSize="16sp"
+            android:text="Tu saldo de hoy" />
+        <TextView
+            android:id="@+id/tvStateValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="60sp"
+            android:fontFamily="serif"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvStateDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/textSecondary"
+            android:textSize="15sp" />
         </LinearLayout>
-
         <Button
             android:id="@+id/btnUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:backgroundTint="@color/success"
+            android:textColor="@color/textPrimary"
             android:visibility="gone" />
-
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
         <Button
             android:id="@+id/btnBlackjack"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:minHeight="56dp"
-            android:text="🃏  Blackjack"
-            android:textSize="16sp" />
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="🃏\nBlackjack" />
         <Button
             android:id="@+id/btnCoinFlip"
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="🪙\nCara o cruz" />
+        </LinearLayout>
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="56dp"
-            android:text="🪙  Cara o cruz"
-            android:textSize="16sp" />
+            android:layout_marginTop="0dp"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
         <Button
             android:id="@+id/btnDice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="56dp"
-            android:text="🎲  Alto o bajo"
-            android:textSize="16sp" />
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="🎲\nAlto o bajo" />
         <Button
             android:id="@+id/btnChallenge"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="56dp"
-            android:textSize="16sp" />
-
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1" />
+        </LinearLayout>
         <Button
             android:id="@+id/btnSelectApps"
+            style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Elegir apps a bloquear" />
-
         <Button
             android:id="@+id/btnSettings"
+            style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="4dp"
             android:text="Ajustes" />
-
         <Button
             android:id="@+id/btnHistory"
+            style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="4dp"
             android:text="Historial" />
-
         <Button
             android:id="@+id/btnShare"
+            style="@style/Widget.FocusLock.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="4dp"
             android:text="Compartir la app" />
-
         <Button
             android:id="@+id/btnEmergency"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:backgroundTint="@color/danger"
+            android:textColor="@color/textPrimary"
             android:text="Acceso de emergencia" />
-
     </LinearLayout>
 </ScrollView>

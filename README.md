@@ -54,11 +54,11 @@ flowchart LR
 
 ## Cómo funciona
 
-El servicio de accesibilidad observa qué app pasa a primer plano. Si pertenece a la lista de bloqueo configurada por el usuario y no tiene una ventana de desbloqueo activa, lanza `BlockOverlayActivity`.
+El servicio de accesibilidad observa qué app pasa a primer plano. Si pertenece a la lista de bloqueo configurada por el usuario y no tiene una ventana de desbloqueo activa, lanza `BlockOverlayActivity`. Si la ventana caduca con la app todavía abierta, se bloquea en ese momento.
 
 ## Los juegos
 
-- **Blackjack:** reglas clásicas a favor de la casa (pago 1:1, empates para la banca, crupier pide en 17 blando).
+- **Blackjack:** reglas clásicas a favor de la casa (pago 1:1, empates para la banca, crupier pide en 17 blando). Salir con una mano a medias cuenta como derrota.
 - **Reto rápido (`SimpleGameActivity`):** prueba cognitiva ágil con probabilidad de acierto configurable (`winProbabilityPercent`).
 
 | Parámetro | Clave | Valor por defecto |
@@ -76,7 +76,7 @@ El servicio de accesibilidad observa qué app pasa a primer plano. Si pertenece 
 ```bash
 git clone https://github.com/Danix29/FocusApp.git
 cd FocusApp
-./gradlew assembleDebug
+./gradlew testDebugUnitTest assembleDebug
 ```
 
 El APK generado quedará en `app/build/outputs/apk/debug/app-debug.apk`.

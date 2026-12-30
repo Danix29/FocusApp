@@ -2,37 +2,50 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center"
     android:orientation="horizontal">
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBet1"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_margin="4dp"
-        android:layout_weight="1"
-        android:text="1"
-        android:textSize="16sp" />
-    <Button
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_margin="3dp"
+        android:background="@drawable/chip_red"
+        android:textColor="@color/textPrimary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:text="1" />
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBet5"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_margin="4dp"
-        android:layout_weight="1"
-        android:text="5"
-        android:textSize="16sp" />
-    <Button
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_margin="3dp"
+        android:background="@drawable/chip_blue"
+        android:textColor="@color/textPrimary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:text="5" />
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBet10"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_margin="4dp"
-        android:layout_weight="1"
-        android:text="10"
-        android:textSize="16sp" />
-    <Button
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_margin="3dp"
+        android:background="@drawable/chip_purple"
+        android:textColor="@color/textPrimary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:text="10" />
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBetAll"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_margin="4dp"
-        android:layout_weight="1"
-        android:textSize="16sp" />
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_margin="3dp"
+        android:background="@drawable/chip_black"
+        android:textColor="@color/textPrimary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textAllCaps="false" />
 </LinearLayout>

@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#121212</color>
-    <color name="surface">#1E1E1E</color>
-    <color name="primary">#3949AB</color>
-    <color name="primaryDark">#1A237E</color>
-    <color name="danger">#E53935</color>
-    <color name="success">#43A047</color>
-    <color name="warning">#FB8C00</color>
-    <color name="textPrimary">#FFFFFF</color>
-    <color name="textSecondary">#B0B0B0</color>
-    <color name="felt">#0B5D33</color>
-    <color name="feltText">#C8E6C9</color>
-    <color name="gold">#FFD54F</color>
-    <color name="cardRed">#C62828</color>
-    <color name="cardBlack">#1B1B1B</color>
+    <color name="background">#07251D</color>
+    <color name="surface">#0A3226</color>
+    <color name="felt">#0E4D3A</color>
+    <color name="feltText">#C9DCCF</color>
+    <color name="primary">#E0B04B</color>
+    <color name="primaryDark">#061C16</color>
+    <color name="gold">#F2C45A</color>
+    <color name="ink">#14110F</color>
+    <color name="textPrimary">#F6F1E3</color>
+    <color name="textSecondary">#BFD3C6</color>
+    <color name="danger">#B3263A</color>
+    <color name="dangerText">#FF8A80</color>
+    <color name="success">#2E9E63</color>
+    <color name="successText">#7BE0A3</color>
+    <color name="warning">#FFB74D</color>
+    <color name="cardRed">#B3263A</color>
+    <color name="cardBlack">#14110F</color>
 </resources>

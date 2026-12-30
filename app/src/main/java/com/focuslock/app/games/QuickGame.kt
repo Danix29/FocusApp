@@ -2,7 +2,8 @@ package com.focuslock.app.games
 
 import kotlin.random.Random
 
-data class GameResult(val won: Boolean, val detail: String)
+/** [face] is what landed: the die value, or [CoinFlipGame.HEADS] / [CoinFlipGame.TAILS]. */
+data class GameResult(val won: Boolean, val detail: String, val face: Int)
 
 interface QuickGame {
     val id: String
@@ -13,6 +14,8 @@ interface QuickGame {
 object CoinFlipGame : QuickGame {
     override val id = "coin_flip"
     override val displayName = "Cara o Cruz"
+    const val HEADS = 0
+    const val TAILS = 1
 
     override fun play(winProbability: Float, random: Random): GameResult {
         val choseCara = random.nextBoolean()
@@ -20,7 +23,7 @@ object CoinFlipGame : QuickGame {
         val landedCara = if (won) choseCara else !choseCara
         val choiceText = if (choseCara) "cara" else "cruz"
         val landedText = if (landedCara) "cara" else "cruz"
-        return GameResult(won, "Elegiste $choiceText, salió $landedText")
+        return GameResult(won, "Elegiste $choiceText, salió $landedText", if (landedCara) HEADS else TAILS)
     }
 }
 
@@ -34,6 +37,6 @@ object DiceGame : QuickGame {
         val rolledHigh = if (won) choseHigh else !choseHigh
         val value = if (rolledHigh) random.nextInt(4, 7) else random.nextInt(1, 4)
         val choiceText = if (choseHigh) "Alto (4-6)" else "Bajo (1-3)"
-        return GameResult(won, "Elegiste $choiceText, salió $value")
+        return GameResult(won, "Elegiste $choiceText, salió $value", value)
     }
 }

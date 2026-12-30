@@ -1,21 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.FocusLock" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primaryDark</item>
-        <item name="colorOnPrimary">@color/ink</item>
-        <item name="colorSecondary">@color/primary</item>
-        <item name="colorAccent">@color/primary</item>
-        <item name="android:statusBarColor">@color/primaryDark</item>
-        <item name="android:navigationBarColor">@color/primaryDark</item>
+        <item name="flText">#F6F1E3</item>
+        <item name="flTextSoft">#BFD3C6</item>
+        <item name="flTextMuted">#C9DCCF</item>
+        <item name="flHighlight">#F2C45A</item>
+        <item name="colorPrimary">#E0B04B</item>
+        <item name="colorPrimaryVariant">#061C16</item>
+        <item name="colorOnPrimary">#14110F</item>
+        <item name="flBackgroundCenter">#126148</item>
+        <item name="flBackgroundEdge">#07251D</item>
+        <item name="flPanel">#66000000</item>
+        <item name="flWarning">#FFB74D</item>
+        <item name="flDangerText">#FF8A80</item>
+        <item name="colorPrimaryDark">#061C16</item>
+        <item name="colorSecondary">#E0B04B</item>
+        <item name="colorAccent">#E0B04B</item>
+        <item name="android:statusBarColor">#061C16</item>
+        <item name="android:navigationBarColor">#061C16</item>
+        <item name="android:textColorPrimary">#F6F1E3</item>
+        <item name="android:textColorSecondary">#BFD3C6</item>
+        <item name="colorOnSurface">#F6F1E3</item>
         <item name="android:windowBackground">@drawable/bg_felt</item>
-        <item name="android:textColorPrimary">@color/textPrimary</item>
-        <item name="android:textColorSecondary">@color/textSecondary</item>
         <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
     </style>
 
-    <style name="Theme.FocusLock.Block" parent="Theme.FocusLock">
-        <item name="android:windowNoTitle">true</item>
+    <style name="Theme.FocusLock.Midnight" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="flText">#EEF1F7</item>
+        <item name="flTextSoft">#A9B4C8</item>
+        <item name="flTextMuted">#C3CBDB</item>
+        <item name="flHighlight">#8FC7FF</item>
+        <item name="colorPrimary">#6FB1F5</item>
+        <item name="colorPrimaryVariant">#080B14</item>
+        <item name="colorOnPrimary">#08111F</item>
+        <item name="flBackgroundCenter">#1B2540</item>
+        <item name="flBackgroundEdge">#0A0E1A</item>
+        <item name="flPanel">#66000000</item>
+        <item name="flWarning">#FFB74D</item>
+        <item name="flDangerText">#FF8A80</item>
+        <item name="colorPrimaryDark">#080B14</item>
+        <item name="colorSecondary">#6FB1F5</item>
+        <item name="colorAccent">#6FB1F5</item>
+        <item name="android:statusBarColor">#080B14</item>
+        <item name="android:navigationBarColor">#080B14</item>
+        <item name="android:textColorPrimary">#EEF1F7</item>
+        <item name="android:textColorSecondary">#A9B4C8</item>
+        <item name="colorOnSurface">#EEF1F7</item>
+        <item name="android:windowBackground">@drawable/bg_felt</item>
+        <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
+    </style>
+
+    <style name="Theme.FocusLock.Burgundy" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="flText">#F8EFEA</item>
+        <item name="flTextSoft">#DDBFBE</item>
+        <item name="flTextMuted">#E7D0CE</item>
+        <item name="flHighlight">#F2C45A</item>
+        <item name="colorPrimary">#E0B04B</item>
+        <item name="colorPrimaryVariant">#26070D</item>
+        <item name="colorOnPrimary">#1B0A0C</item>
+        <item name="flBackgroundCenter">#7A1C2C</item>
+        <item name="flBackgroundEdge">#33080F</item>
+        <item name="flPanel">#59000000</item>
+        <item name="flWarning">#FFC069</item>
+        <item name="flDangerText">#FFB0A8</item>
+        <item name="colorPrimaryDark">#26070D</item>
+        <item name="colorSecondary">#E0B04B</item>
+        <item name="colorAccent">#E0B04B</item>
+        <item name="android:statusBarColor">#26070D</item>
+        <item name="android:navigationBarColor">#26070D</item>
+        <item name="android:textColorPrimary">#F8EFEA</item>
+        <item name="android:textColorSecondary">#DDBFBE</item>
+        <item name="colorOnSurface">#F8EFEA</item>
+        <item name="android:windowBackground">@drawable/bg_felt</item>
+        <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
+    </style>
+
+    <style name="Theme.FocusLock.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="flText">#16211D</item>
+        <item name="flTextSoft">#46564F</item>
+        <item name="flTextMuted">#3D4C45</item>
+        <item name="flHighlight">#0B6B4F</item>
+        <item name="colorPrimary">#0E7A5A</item>
+        <item name="colorPrimaryVariant">#DCE8E2</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="flBackgroundCenter">#FFFFFF</item>
+        <item name="flBackgroundEdge">#E6EFEA</item>
+        <item name="flPanel">#FFFFFFFF</item>
+        <item name="flWarning">#8A5300</item>
+        <item name="flDangerText">#A3132B</item>
+        <item name="colorPrimaryDark">#DCE8E2</item>
+        <item name="colorSecondary">#0E7A5A</item>
+        <item name="colorAccent">#0E7A5A</item>
+        <item name="android:statusBarColor">#DCE8E2</item>
+        <item name="android:navigationBarColor">#DCE8E2</item>
+        <item name="android:textColorPrimary">#16211D</item>
+        <item name="android:textColorSecondary">#46564F</item>
+        <item name="colorOnSurface">#16211D</item>
+        <item name="android:windowBackground">@drawable/bg_felt</item>
+        <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Widget.FocusLock.Button" parent="Widget.MaterialComponents.Button">
@@ -31,10 +114,10 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textSize">17sp</item>
-        <item name="android:textColor">@color/textPrimary</item>
+        <item name="android:textColor">?attr/flText</item>
         <item name="android:minHeight">52dp</item>
         <item name="cornerRadius">14dp</item>
-        <item name="strokeColor">@color/primary</item>
+        <item name="strokeColor">?attr/colorPrimary</item>
         <item name="strokeWidth">1dp</item>
     </style>
 </resources>

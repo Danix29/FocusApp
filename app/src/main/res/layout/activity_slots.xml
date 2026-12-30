@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="34sp"
             android:text="Tragaperras"
             android:fontFamily="serif"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <LinearLayout
             android:layout_width="wrap_content"
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="22sp"
             android:fontFamily="serif"
             android:textStyle="bold"
@@ -78,7 +78,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="17sp"
             android:text="Elige apuesta para tirar." />
         <include
@@ -93,7 +93,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="15sp" />
         <Button
             android:id="@+id/btnSound"

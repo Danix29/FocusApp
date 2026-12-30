@@ -80,7 +80,7 @@ class MemoryActivity : AppCompatActivity() {
     }
 
     private fun status() {
-        binding.tvStatus.text = "Turnos ${game.moves}/${MemoryGame.MAX_MOVES} · quedan " +
+        binding.tvStatus.text = "Turnos ${game.moves}/${MemoryGame.MAX_MOVES}, quedan " +
             "${RestrictionManager.earnRemainingMinutes()} min por ganar hoy"
     }
 

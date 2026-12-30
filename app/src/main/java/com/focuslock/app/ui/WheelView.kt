@@ -18,7 +18,7 @@ class WheelView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val sweep = 360f / Roulette.WHEEL.size
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val digits = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColor(R.color.textPrimary)
+        color = context.themeColor(R.attr.flText)
         textAlign = Paint.Align.CENTER
         typeface = Typeface.DEFAULT_BOLD
     }
@@ -67,7 +67,7 @@ class WheelView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
         fill.color = context.getColor(R.color.felt)
         canvas.drawCircle(center, center, radius * 0.6f, fill)
-        fill.color = context.getColor(R.color.gold)
+        fill.color = context.themeColor(R.attr.flHighlight)
         canvas.drawCircle(center, center, radius * 0.12f, fill)
         val pointer = Path().apply {
             moveTo(center, radius * 0.24f)

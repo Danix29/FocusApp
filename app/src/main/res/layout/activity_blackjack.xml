@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="34sp"
             android:text="Blackjack"
             android:fontFamily="serif"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <LinearLayout
             android:id="@+id/panelBet"
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="56dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="20sp"
             android:text="¿Cuántos minutos apuestas?"
             android:fontFamily="serif"
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="15sp"
             android:text="Ganar paga 1:1. Los empates son de la banca. Salir a media mano pierde la apuesta." />
         </LinearLayout>
@@ -74,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="16sp"
             android:text="Banca" />
         <HorizontalScrollView
@@ -98,14 +98,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:gravity="center"
-            android:textColor="@color/feltText"
+            android:textColor="?attr/flTextMuted"
             android:textSize="16sp"
             android:text="Tu mano" />
         <HorizontalScrollView
@@ -129,7 +129,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="18sp" />
         <TextView
             android:id="@+id/tvResult"
@@ -137,7 +137,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/gold"
+            android:textColor="?attr/flHighlight"
             android:textSize="22sp"
             android:fontFamily="serif"
             android:textStyle="bold"

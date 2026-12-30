@@ -17,7 +17,7 @@ class DieView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             invalidate()
         }
 
-    private val body = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.textPrimary) }
+    private val body = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.themeColor(R.attr.flText) }
     private val pip = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.ink) }
 
     override fun onDraw(canvas: Canvas) {

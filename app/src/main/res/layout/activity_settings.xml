@@ -17,8 +17,56 @@
             android:layout_marginTop="0dp"
             android:gravity="center"
             android:text="Ajustes"
-            android:textColor="@color/textPrimary"
-            android:textSize="24sp"
+            android:textColor="?attr/flText"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:fontFamily="serif" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Apariencia"
+            android:textColor="?attr/flHighlight"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="serif" />
+        <LinearLayout
+            android:id="@+id/themes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Sonido"
+            android:textColor="?attr/flHighlight"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="serif" />
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swMusic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:text="Música en el casino"
+            android:textColor="?attr/flText"
+            android:textSize="17sp" />
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swEffects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:text="Efectos de cartas y fichas"
+            android:textColor="?attr/flText"
+            android:textSize="17sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Reglas del día"
+            android:textColor="?attr/flHighlight"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
         <TextView
@@ -27,7 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="@color/warning"
+            android:textColor="?attr/flWarning"
             android:textSize="16sp" />
         <TextView
             android:layout_width="wrap_content"
@@ -35,7 +83,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Minutos al día"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="16sp" />
         <EditText
             android:id="@+id/etDailyBank"
@@ -50,7 +98,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Máximo de minutos ganables con retos"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="16sp" />
         <EditText
             android:id="@+id/etEarnCap"
@@ -65,7 +113,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Probabilidad de ganar en Cara/Cruz y Dados (%)"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="16sp" />
         <EditText
             android:id="@+id/etWinProbability"
@@ -80,7 +128,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Hora de reinicio diario (0-23)"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="16sp" />
         <EditText
             android:id="@+id/etResetHour"
@@ -98,5 +146,28 @@
             android:text="Guardar"
             android:textSize="16sp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Sistema"
+            android:textColor="?attr/flHighlight"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="serif" />
+        <Button
+            android:id="@+id/btnAccessibility"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Permiso de bloqueo" />
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Volver" />
     </LinearLayout>
 </ScrollView>

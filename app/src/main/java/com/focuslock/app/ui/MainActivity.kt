@@ -1,5 +1,6 @@
 package com.focuslock.app.ui
 
+import com.focuslock.app.R
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
 import android.net.Uri
@@ -125,7 +126,7 @@ class MainActivity : AppCompatActivity() {
         val balance = RestrictionManager.balanceMillis()
         binding.tvStateValue.text = formatTime(balance)
         binding.tvStateValue.setTextColor(
-            getColor(if (balance > 0) com.focuslock.app.R.color.gold else com.focuslock.app.R.color.dangerText)
+            themeColor(if (balance > 0) R.attr.flHighlight else R.attr.flDangerText)
         )
         binding.tvStateDetail.text = if (balance > 0) {
             "Solo se gasta mientras usas las apps bloqueadas."
@@ -141,7 +142,7 @@ class MainActivity : AppCompatActivity() {
         val remaining = RestrictionManager.earnRemainingMinutes()
         binding.btnChallenge.isEnabled = remaining > 0
         binding.btnMemory.isEnabled = remaining > 0
-        binding.btnChallenge.text = "🧠\nGanar hasta $remaining"
+        binding.btnChallenge.text = "Cálculo: ganar hasta $remaining"
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {

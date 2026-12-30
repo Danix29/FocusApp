@@ -15,7 +15,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Compartir FocusLock"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textSize="24sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
@@ -26,7 +26,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="Escanea el código con la cámara para descargar la última versión."
-            android:textColor="@color/textSecondary"
+            android:textColor="?attr/flTextSoft"
             android:textSize="16sp" />
 
         <ImageView
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="@color/textPrimary"
+            android:textColor="?attr/flText"
             android:textIsSelectable="true"
             android:textSize="16sp" />
 
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:textColor="@color/textSecondary"
+            android:textColor="?attr/flTextSoft"
             android:textSize="15sp" />
     </LinearLayout>
 </ScrollView>

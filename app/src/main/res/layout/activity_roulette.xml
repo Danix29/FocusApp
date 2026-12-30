@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_felt"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="34sp"
+            android:text="Ruleta"
+            android:fontFamily="serif"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/textPrimary"
+            android:textSize="18sp" />
+        <com.focuslock.app.ui.WheelView
+            android:id="@+id/wheel"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_marginTop="12dp" />
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="22sp"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:minHeight="60dp" />
+        <TextView
+            android:id="@+id/tvChoice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnRed"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="Rojo" />
+        <Button
+            android:id="@+id/btnBlack"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="Negro" />
+        <Button
+            android:id="@+id/btnEven"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="Par" />
+        <Button
+            android:id="@+id/btnOdd"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="Impar" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnLow"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="1-18" />
+        <Button
+            android:id="@+id/btnHigh"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="19-36" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnDozen1"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="1ª doc." />
+        <Button
+            android:id="@+id/btnDozen2"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="2ª doc." />
+        <Button
+            android:id="@+id/btnDozen3"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="3ª doc." />
+        </LinearLayout>
+        <EditText
+            android:id="@+id/etNumber"
+            android:layout_width="200dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:hint="Número (0-36)"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="2" />
+        <include
+            android:id="@+id/bet"
+            layout="@layout/view_bet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <Button
+            android:id="@+id/btnSound"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+        <Button
+            android:id="@+id/btnExit"
+            style="@style/Widget.FocusLock.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Salir" />
+    </LinearLayout>
+</ScrollView>

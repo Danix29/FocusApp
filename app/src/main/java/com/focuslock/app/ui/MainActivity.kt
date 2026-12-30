@@ -45,6 +45,15 @@ class MainActivity : AppCompatActivity() {
         binding.btnChallenge.setOnClickListener {
             startActivity(Intent(this, ChallengeActivity::class.java))
         }
+        mapOf(
+            binding.btnRoulette to RouletteActivity::class.java,
+            binding.btnSlots to SlotsActivity::class.java,
+            binding.btnPoker to PokerActivity::class.java,
+            binding.btnBaccarat to BaccaratActivity::class.java,
+            binding.btnMemory to MemoryActivity::class.java
+        ).forEach { (button, screen) ->
+            button.setOnClickListener { startActivity(Intent(this, screen)) }
+        }
         binding.btnSelectApps.setOnClickListener {
             startActivity(Intent(this, AppSelectionActivity::class.java))
         }
@@ -121,8 +130,11 @@ class MainActivity : AppCompatActivity() {
         binding.btnBlackjack.isEnabled = canBet
         binding.btnCoinFlip.isEnabled = canBet
         binding.btnDice.isEnabled = canBet
+        listOf(binding.btnRoulette, binding.btnSlots, binding.btnPoker, binding.btnBaccarat)
+            .forEach { it.isEnabled = canBet }
         val remaining = RestrictionManager.earnRemainingMinutes()
         binding.btnChallenge.isEnabled = remaining > 0
+        binding.btnMemory.isEnabled = remaining > 0
         binding.btnChallenge.text = "🧠\nGanar hasta $remaining"
     }
 

@@ -19,6 +19,7 @@ class FakeStore : RestrictionStore {
     override var lastResetEpochDay = -1L
     override var lossStreak = 0
     override var blockedApps = emptySet<String>()
+    override var pendingGame: String? = null
 }
 
 data class Session(val gameType: String, val won: Boolean, val before: Int, val after: Int)

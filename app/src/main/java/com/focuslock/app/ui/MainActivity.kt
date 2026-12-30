@@ -48,6 +48,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        RestrictionManager.settleAbandonedRound()
         handler.post(tick)
     }
 

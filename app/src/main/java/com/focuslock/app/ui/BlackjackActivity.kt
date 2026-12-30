@@ -2,30 +2,27 @@ package com.focuslock.app.ui
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import com.focuslock.app.databinding.ActivityBlackjackBinding
 import com.focuslock.app.games.BlackjackGame
-import com.focuslock.app.restrict.RestrictionManager
+import com.focuslock.app.games.BlackjackRound
 
 class BlackjackActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBlackjackBinding
-    private val game = BlackjackGame()
+    private lateinit var round: BlackjackRound
+    private val game: BlackjackGame get() = round.game
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBlackjackBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.btnHit.setOnClickListener { game.hit(); render() }
-        binding.btnStand.setOnClickListener { game.stand(); render() }
-        binding.btnContinue.setOnClickListener {
-            if (game.playerWon) {
-                RestrictionManager.recordWin("blackjack")
-            } else {
-                RestrictionManager.recordLoss("blackjack")
-            }
-            finish()
-        }
+        round = ViewModelProvider(this)[BlackjackViewModel::class.java].round ?: return finish()
+
+        binding.btnHit.setOnClickListener { round.hit(); render() }
+        binding.btnStand.setOnClickListener { round.stand(); render() }
+        binding.btnContinue.setOnClickListener { finish() }
 
         render()
     }

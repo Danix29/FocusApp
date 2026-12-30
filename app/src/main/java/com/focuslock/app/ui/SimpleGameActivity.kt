@@ -5,8 +5,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.focuslock.app.databinding.ActivitySimpleGameBinding
 import com.focuslock.app.games.CoinFlipGame
 import com.focuslock.app.games.DiceGame
-import com.focuslock.app.games.GameResult
 import com.focuslock.app.games.QuickGame
+import com.focuslock.app.games.playAndRecord
 import com.focuslock.app.restrict.RestrictionManager
 
 class SimpleGameActivity : AppCompatActivity() {
@@ -17,7 +17,6 @@ class SimpleGameActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySimpleGameBinding
     private lateinit var game: QuickGame
-    private var lastResult: GameResult? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +30,8 @@ class SimpleGameActivity : AppCompatActivity() {
             "Si ganas, sumas tiempo libre. Si pierdes, tu penalización se multiplica."
 
         binding.btnPlay.setOnClickListener {
-            val result = game.play(RestrictionManager.winProbability())
-            lastResult = result
+            if (!RestrictionManager.canPlayNow()) return@setOnClickListener finish()
+            val result = game.playAndRecord()
             binding.tvResult.text = if (result.won) {
                 "${result.detail}\n¡Ganaste!"
             } else {
@@ -43,12 +42,6 @@ class SimpleGameActivity : AppCompatActivity() {
             binding.btnContinue.visibility = android.view.View.VISIBLE
         }
 
-        binding.btnContinue.setOnClickListener {
-            val result = lastResult
-            if (result != null) {
-                if (result.won) RestrictionManager.recordWin(game.id) else RestrictionManager.recordLoss(game.id)
-            }
-            finish()
-        }
+        binding.btnContinue.setOnClickListener { finish() }
     }
 }

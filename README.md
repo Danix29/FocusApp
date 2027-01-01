@@ -61,7 +61,7 @@ flowchart LR
 | Juego | Reglas |
 |---|---|
 | Blackjack | Pago 1:1, empates para la banca, el crupier pide en 17 blando y su segunda carta va tapada. |
-| Cara o cruz, Alto o bajo | Probabilidad de acierto configurable. |
+| Cara o cruz, Alto o bajo | Eliges lado antes de apostar. Probabilidad de acierto configurable. |
 | Ruleta europea | Un solo cero; pagos ×2, ×3 y ×36. |
 | Tragaperras | Tres rodillos, retorno teórico cercano al 95 %. |
 | Póker (Jacks or Better) | Una mano y un descarte. |
@@ -76,7 +76,7 @@ Creas un perfil con apodo y código, sin email ni contraseña. Hay retos 1 contr
 
 ## Temas y ajustes
 
-Cuatro temas (Tapete, Medianoche, Burdeos y Claro), música y efectos por separado, saldo diario, tope de retos, probabilidad de los juegos rápidos y hora de recarga. Las reglas cambian al día siguiente; la apariencia y el sonido, al momento.
+Seis temas (Tapete, Medianoche, Burdeos, Claro, Carbón y Océano), música y efectos por separado, saldo diario, tope de retos, probabilidad de los juegos rápidos y hora de recarga. Las reglas cambian al día siguiente; la apariencia y el sonido, al momento.
 
 ## Instalar
 

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.FocusLock" parent="Theme.MaterialComponents.NoActionBar">
+    <!-- Anything that depends on the Android version goes in these two, never in a theme below:
+         redeclaring a theme in values-vNN replaces it whole. -->
+    <style name="Base.FocusLock" parent="Theme.MaterialComponents.NoActionBar" />
+    <style name="Base.FocusLock.Light" parent="Theme.MaterialComponents.Light.NoActionBar" />
+
+    <style name="Theme.FocusLock" parent="Base.FocusLock">
         <item name="flText">#F6F1E3</item>
         <item name="flTextSoft">#BFD3C6</item>
         <item name="flTextMuted">#C9DCCF</item>
@@ -25,7 +30,7 @@
         <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
     </style>
 
-    <style name="Theme.FocusLock.Midnight" parent="Theme.MaterialComponents.NoActionBar">
+    <style name="Theme.FocusLock.Midnight" parent="Base.FocusLock">
         <item name="flText">#EEF1F7</item>
         <item name="flTextSoft">#A9B4C8</item>
         <item name="flTextMuted">#C3CBDB</item>
@@ -50,7 +55,7 @@
         <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
     </style>
 
-    <style name="Theme.FocusLock.Burgundy" parent="Theme.MaterialComponents.NoActionBar">
+    <style name="Theme.FocusLock.Burgundy" parent="Base.FocusLock">
         <item name="flText">#F8EFEA</item>
         <item name="flTextSoft">#DDBFBE</item>
         <item name="flTextMuted">#E7D0CE</item>
@@ -75,7 +80,7 @@
         <item name="materialButtonStyle">@style/Widget.FocusLock.Button</item>
     </style>
 
-    <style name="Theme.FocusLock.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.FocusLock.Light" parent="Base.FocusLock.Light">
         <item name="flText">#16211D</item>
         <item name="flTextSoft">#46564F</item>
         <item name="flTextMuted">#3D4C45</item>
@@ -119,5 +124,9 @@
         <item name="cornerRadius">14dp</item>
         <item name="strokeColor">?attr/colorPrimary</item>
         <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Theme.FocusLock.Block" parent="Theme.FocusLock">
+        <item name="android:windowNoTitle">true</item>
     </style>
 </resources>

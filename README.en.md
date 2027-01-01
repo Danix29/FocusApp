@@ -61,7 +61,7 @@ flowchart LR
 | Game | Rules |
 |---|---|
 | Blackjack | Pays 1:1, ties go to the house, dealer hits soft 17 and keeps the second card face down. |
-| Coin flip, High or low | Configurable win probability. |
+| Coin flip, High or low | You pick your side before betting. Configurable win probability. |
 | European roulette | Single zero; pays ×2, ×3 and ×36. |
 | Slots | Three reels, theoretical return close to 95 %. |
 | Poker (Jacks or Better) | One hand, one draw. |
@@ -76,7 +76,7 @@ You create a profile with a nickname and a friend code, no email or password. Th
 
 ## Themes and settings
 
-Four themes (Felt, Midnight, Burgundy and Light), separate music and effects switches, daily allowance, challenge cap, odds of the quick games and refill hour. Rule changes apply the next day; appearance and sound apply at once.
+Six themes (Felt, Midnight, Burgundy, Light, Carbon and Ocean), separate music and effects switches, daily allowance, challenge cap, odds of the quick games and refill hour. Rule changes apply the next day; appearance and sound apply at once.
 
 ## Install
 

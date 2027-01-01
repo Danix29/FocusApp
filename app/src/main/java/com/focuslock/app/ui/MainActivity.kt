@@ -142,7 +142,12 @@ class MainActivity : AppCompatActivity() {
         val remaining = RestrictionManager.earnRemainingMinutes()
         binding.btnChallenge.isEnabled = remaining > 0
         binding.btnMemory.isEnabled = remaining > 0
-        binding.btnChallenge.text = "Cálculo: ganar hasta $remaining"
+        // A custom tile colour has no disabled look of its own.
+        listOf(
+            binding.btnBlackjack, binding.btnRoulette, binding.btnSlots, binding.btnPoker, binding.btnBaccarat,
+            binding.btnCoinFlip, binding.btnDice, binding.btnChallenge, binding.btnMemory
+        ).forEach { it.alpha = if (it.isEnabled) 1f else 0.4f }
+        binding.btnChallenge.text = "Cálculo (+$remaining)"
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {

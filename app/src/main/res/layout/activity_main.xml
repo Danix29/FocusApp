@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_felt"
@@ -10,7 +11,9 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="32dp">
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
@@ -52,11 +55,17 @@
             android:id="@+id/cardState"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp"
+            android:padding="24dp"
             android:background="@drawable/bg_panel">
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ill_stack" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -90,152 +99,123 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:backgroundTint="@color/success"
-            android:textColor="?attr/flText"
+            android:textColor="@android:color/white"
             android:visibility="gone" />
+        <TextView
+            style="@style/Widget.FocusLock.Heading"
+            android:text="Casino" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center_horizontal"
-            android:orientation="horizontal"
-            android:baselineAligned="false">
-        <Button
-            android:id="@+id/btnBlackjack"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Blackjack" />
-        <Button
-            android:id="@+id/btnCoinFlip"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Cara o cruz" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
-            android:gravity="center_horizontal"
-            android:orientation="horizontal"
-            android:baselineAligned="false">
-        <Button
-            android:id="@+id/btnDice"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Alto o bajo" />
-        <Button
-            android:id="@+id/btnChallenge"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
             android:baselineAligned="false"
-            android:gravity="center_horizontal"
             android:orientation="horizontal">
-        <Button
-            android:id="@+id/btnRoulette"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Ruleta" />
-        <Button
-            android:id="@+id/btnSlots"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Tragaperras" />
+            <Button
+                android:id="@+id/btnBlackjack"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Blackjack"
+                app:icon="@drawable/ill_blackjack" />
+            <Button
+                android:id="@+id/btnRoulette"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Ruleta"
+                app:icon="@drawable/ill_roulette" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
             android:baselineAligned="false"
-            android:gravity="center_horizontal"
             android:orientation="horizontal">
-        <Button
-            android:id="@+id/btnPoker"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Póker" />
-        <Button
-            android:id="@+id/btnBaccarat"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Bacará" />
+            <Button
+                android:id="@+id/btnSlots"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Tragaperras"
+                app:icon="@drawable/ill_slots" />
+            <Button
+                android:id="@+id/btnPoker"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Póker"
+                app:icon="@drawable/ill_poker" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
             android:baselineAligned="false"
-            android:gravity="center_horizontal"
             android:orientation="horizontal">
-        <Button
-            android:id="@+id/btnMemory"
-            android:layout_width="0dp"
-            android:layout_height="72dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:text="Memoria" />
+            <Button
+                android:id="@+id/btnBaccarat"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Bacará"
+                app:icon="@drawable/ill_baccarat" />
+            <Button
+                android:id="@+id/btnCoinFlip"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Cara o cruz"
+                app:icon="@drawable/ill_coin" />
         </LinearLayout>
-        <Button
-            android:id="@+id/btnOnline"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Jugar con amigos" />
-
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/btnDice"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Alto o bajo"
+                app:icon="@drawable/ill_dice" />
+            <Button
+                android:id="@+id/btnOnline"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Con amigos"
+                app:icon="@drawable/ill_friends" />
+        </LinearLayout>
+        <TextView
+            style="@style/Widget.FocusLock.Heading"
+            android:text="Gana tiempo" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/btnChallenge"
+                style="@style/Widget.FocusLock.Tile"
+                app:icon="@drawable/ill_challenge" />
+            <Button
+                android:id="@+id/btnMemory"
+                style="@style/Widget.FocusLock.Tile"
+                android:text="Memoria"
+                app:icon="@drawable/ill_memory" />
+        </LinearLayout>
+        <TextView
+            style="@style/Widget.FocusLock.Heading"
+            android:text="Tu app" />
         <Button
             android:id="@+id/btnSelectApps"
-            style="@style/Widget.FocusLock.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Elegir apps a bloquear" />
+            style="@style/Widget.FocusLock.Row"
+            android:text="Elegir apps a bloquear"
+            app:icon="@drawable/ic_apps" />
         <Button
             android:id="@+id/btnSettings"
-            style="@style/Widget.FocusLock.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Ajustes" />
+            style="@style/Widget.FocusLock.Row"
+            android:text="Ajustes"
+            app:icon="@drawable/ic_settings" />
         <Button
             android:id="@+id/btnHistory"
-            style="@style/Widget.FocusLock.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Historial" />
+            style="@style/Widget.FocusLock.Row"
+            android:text="Historial"
+            app:icon="@drawable/ic_history" />
         <Button
             android:id="@+id/btnShare"
-            style="@style/Widget.FocusLock.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Compartir la app" />
+            style="@style/Widget.FocusLock.Row"
+            android:text="Compartir la app"
+            app:icon="@drawable/ic_share" />
         <Button
             android:id="@+id/btnEmergency"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="32dp"
             android:backgroundTint="@color/danger"
-            android:textColor="?attr/flText"
+            android:textColor="@android:color/white"
             android:text="Acceso de emergencia" />
     </LinearLayout>
 </ScrollView>

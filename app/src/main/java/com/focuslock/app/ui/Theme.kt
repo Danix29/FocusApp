@@ -9,7 +9,9 @@ enum class AppTheme(val id: String, val label: String, val style: Int) {
     FELT("felt", "Tapete", R.style.Theme_FocusLock),
     MIDNIGHT("midnight", "Medianoche", R.style.Theme_FocusLock_Midnight),
     BURGUNDY("burgundy", "Burdeos", R.style.Theme_FocusLock_Burgundy),
-    LIGHT("light", "Claro", R.style.Theme_FocusLock_Light);
+    LIGHT("light", "Claro", R.style.Theme_FocusLock_Light),
+    CARBON("carbon", "Carbón", R.style.Theme_FocusLock_Carbon),
+    OCEAN("ocean", "Océano", R.style.Theme_FocusLock_Ocean);
 
     companion object {
         fun fromId(id: String?) = values().firstOrNull { it.id == id } ?: FELT

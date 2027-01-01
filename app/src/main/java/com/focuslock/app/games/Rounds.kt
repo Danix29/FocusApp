@@ -51,9 +51,9 @@ class PokerRound private constructor(val game: VideoPokerGame, val bet: Int) {
 }
 
 /** @return null if the balance does not cover the bet. */
-fun QuickGame.playWithBet(bet: Int): GameResult? {
+fun QuickGame.playWithBet(bet: Int, choice: Int): GameResult? {
     if (!RestrictionManager.placeBet(bet)) return null
-    val result = play(RestrictionManager.winProbability())
+    val result = play(choice, RestrictionManager.winProbability())
     RestrictionManager.settleBet(id, bet, if (result.won) 2.0 else 0.0)
     return result
 }

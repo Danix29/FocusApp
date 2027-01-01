@@ -35,10 +35,28 @@ class CasinoUiTest {
     }
 
     @Test
+    fun `the coin falls on the player's side only when they win`() {
+        listOf(CoinFlipGame.HEADS, CoinFlipGame.TAILS).forEach { choice ->
+            assertEquals(choice, CoinFlipGame.play(choice, 1f, Random(1)).face)
+            assertTrue(CoinFlipGame.play(choice, 0f, Random(1)).face != choice)
+        }
+    }
+
+    @Test
+    fun `the die lands in the chosen half only when the player wins`() {
+        repeat(50) { seed ->
+            assertTrue(DiceGame.play(DiceGame.HIGH, 1f, Random(seed)).face in 4..6)
+            assertTrue(DiceGame.play(DiceGame.LOW, 1f, Random(seed)).face in 1..3)
+            assertTrue(DiceGame.play(DiceGame.HIGH, 0f, Random(seed)).face in 1..3)
+            assertTrue(DiceGame.play(DiceGame.LOW, 0f, Random(seed)).face in 4..6)
+        }
+    }
+
+    @Test
     fun `the face shown matches the outcome text`() {
         repeat(50) { seed ->
-            val die = DiceGame.play(0.5f, Random(seed))
-            val coin = CoinFlipGame.play(0.5f, Random(seed))
+            val die = DiceGame.play(DiceGame.HIGH, 0.5f, Random(seed))
+            val coin = CoinFlipGame.play(CoinFlipGame.TAILS, 0.5f, Random(seed))
 
             assertTrue(die.detail.endsWith("salió ${die.face}"))
             assertTrue(coin.detail.endsWith(if (coin.face == CoinFlipGame.HEADS) "cara" else "cruz"))

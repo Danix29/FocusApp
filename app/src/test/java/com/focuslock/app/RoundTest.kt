@@ -25,14 +25,14 @@ class RoundTest {
     fun `quick game pays according to the result`() {
         harness.store.settings = GameSettings(winProbabilityPercent = 0)
 
-        assertNotNull(CoinFlipGame.playWithBet(5))
+        assertNotNull(CoinFlipGame.playWithBet(5, CoinFlipGame.HEADS))
 
         assertEquals(minutes(25), balance())
     }
 
     @Test
     fun `quick game is refused without enough balance`() {
-        assertNull(CoinFlipGame.playWithBet(31))
+        assertNull(CoinFlipGame.playWithBet(31, CoinFlipGame.HEADS))
         assertEquals(0, log.sessions.size)
     }
 

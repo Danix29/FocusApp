@@ -8,7 +8,8 @@ data class GameResult(val won: Boolean, val detail: String, val face: Int)
 interface QuickGame {
     val id: String
     val displayName: String
-    fun play(winProbability: Float, random: Random = Random.Default): GameResult
+    /** [choice] is the side the player bets on, one of the game's constants. */
+    fun play(choice: Int, winProbability: Float, random: Random = Random.Default): GameResult
 }
 
 object CoinFlipGame : QuickGame {
@@ -17,8 +18,8 @@ object CoinFlipGame : QuickGame {
     const val HEADS = 0
     const val TAILS = 1
 
-    override fun play(winProbability: Float, random: Random): GameResult {
-        val choseCara = random.nextBoolean()
+    override fun play(choice: Int, winProbability: Float, random: Random): GameResult {
+        val choseCara = choice == HEADS
         val won = random.nextFloat() < winProbability
         val landedCara = if (won) choseCara else !choseCara
         val choiceText = if (choseCara) "cara" else "cruz"
@@ -30,9 +31,11 @@ object CoinFlipGame : QuickGame {
 object DiceGame : QuickGame {
     override val id = "dice"
     override val displayName = "Alto o Bajo (dado)"
+    const val LOW = 0
+    const val HIGH = 1
 
-    override fun play(winProbability: Float, random: Random): GameResult {
-        val choseHigh = random.nextBoolean()
+    override fun play(choice: Int, winProbability: Float, random: Random): GameResult {
+        val choseHigh = choice == HIGH
         val won = random.nextFloat() < winProbability
         val rolledHigh = if (won) choseHigh else !choseHigh
         val value = if (rolledHigh) random.nextInt(4, 7) else random.nextInt(1, 4)

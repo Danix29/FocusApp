@@ -19,6 +19,7 @@ class SimpleGameActivity : CasinoActivity() {
 
     private lateinit var binding: ActivitySimpleGameBinding
     private lateinit var game: QuickGame
+    private lateinit var side: Choices<Int>
     private var pending: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +32,18 @@ class SimpleGameActivity : CasinoActivity() {
         binding.tvCoin.visibility = if (game == CoinFlipGame) View.VISIBLE else View.GONE
         binding.tvCoin.text = "?"
         binding.die.visibility = if (game == DiceGame) View.VISIBLE else View.GONE
+        side = if (game == DiceGame) {
+            binding.btnFirstSide.text = "Bajo (1-3)"
+            binding.btnSecondSide.text = "Alto (4-6)"
+            Choices(mapOf(binding.btnFirstSide to DiceGame.LOW, binding.btnSecondSide to DiceGame.HIGH), DiceGame.HIGH)
+        } else {
+            binding.btnFirstSide.text = "Cara"
+            binding.btnSecondSide.text = "Cruz"
+            Choices(
+                mapOf(binding.btnFirstSide to CoinFlipGame.HEADS, binding.btnSecondSide to CoinFlipGame.TAILS),
+                CoinFlipGame.HEADS
+            )
+        }
         bindSoundToggle(binding.btnSound)
         binding.btnExit.setOnClickListener { finish() }
         ready()
@@ -48,7 +61,7 @@ class SimpleGameActivity : CasinoActivity() {
 
     private fun play(stake: Int) {
         // Settled before the animation starts, so leaving mid-spin changes nothing.
-        val result = game.playWithBet(stake) ?: return ready()
+        val result = game.playWithBet(stake, side.selected) ?: return ready()
         audio.play(CasinoAudio.Effect.CHIP)
         binding.tvResult.text = ""
         setBetsEnabled(false)
@@ -80,10 +93,17 @@ class SimpleGameActivity : CasinoActivity() {
         val outcome = if (result.won) "Ganas $stake min" else "Pierdes $stake min"
         binding.tvResult.text = "${result.detail}\n$outcome"
         audio.play(if (result.won) CasinoAudio.Effect.WIN else CasinoAudio.Effect.LOSE)
+        setSidesEnabled(true)
         ready()
     }
 
+    private fun setSidesEnabled(enabled: Boolean) {
+        binding.btnFirstSide.isEnabled = enabled
+        binding.btnSecondSide.isEnabled = enabled
+    }
+
     private fun setBetsEnabled(enabled: Boolean) = with(binding.bet) {
+        setSidesEnabled(enabled)
         listOf(btnBet1, btnBet5, btnBet10, btnBetAll).forEach {
             it.isEnabled = enabled
             it.alpha = if (enabled) 1f else 0.35f
